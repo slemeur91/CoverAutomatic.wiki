@@ -1,0 +1,111 @@
+# Volets et façades
+
+## À quoi ça sert
+
+Les **volets** sont les entités `cover` que CoverAutomatic a le droit de piloter. Les **façades** décrivent
+l'orientation de la maison : elles servent à savoir quand le soleil frappe un volet, et à adresser une règle à tout
+un côté de la maison d'un coup.
+
+## Comment ça marche
+
+- CoverAutomatic commande directement vos entités `cover` ; il n'en crée pas de nouvelles.
+- Dans les règles, **0 = fermé** et **100 = entièrement ouvert**, pour tous les volets. Un volet dont le moteur
+  compte à l'envers se corrige une fois pour toutes dans sa fiche (« Inverser le sens »).
+- Un volet appartient à **une** façade au plus. Sans façade, il ne reçoit que les règles qui le visent par son nom
+  et les règles sans cible.
+- Le soleil est « sur la façade » quand son azimut est entre **Azimut début** et **Azimut fin** et que son élévation
+  atteint **Élévation min.** Sous l'horizon, la réponse est toujours non.
+
+## L'onglet Volets
+
+![Liste des volets : façade, statut, température, position, règle active, dernier changement](images/volets-liste.png)
+
+| Colonne | Contenu |
+|---------|---------|
+| Façade | Façade du volet ; un soleil indique qu'elle est ensoleillée en ce moment |
+| Statut | Auto, En pause, Manuel, Verrouillé, Aération ou Protection vent |
+| Temp. | Température de la pièce, colorée selon les consignes |
+| Position | Position actuelle dans l'échelle des règles, et la cible si elle diffère |
+| Règle | Règle qui commande le volet ; un clic l'ouvre dans l'onglet Règles |
+| Dernier changement | Ancienneté du dernier mouvement |
+
+**Ajouter des volets** ouvre la liste des entités `cover` de Home Assistant. Un clic sur une ligne ouvre la fiche du
+volet. Un volet en pause affiche un bouton **Reprendre**.
+
+## La fiche d'un volet
+
+La fiche s'ouvre à droite, en sections repliables. Un champ laissé vide reprend la valeur par défaut des
+[Paramètres](Parametres) ; la valeur reprise est rappelée sous le champ.
+
+![Fiche d'un volet, sections repliées avec leur résumé](images/volet-fiche.png)
+
+### Général
+
+![Section Général](images/volet-general.png)
+
+| Réglage | Effet |
+|---------|-------|
+| Automatisation activée | Coupée, le volet passe au statut **Manuel** : plus aucune règle ordinaire ne le bouge. Les protections fenêtre et les règles de sécurité restent actives |
+| Façade | Détermine quelles règles de façade s'appliquent et quel secteur de soleil est utilisé |
+| Inverser le sens ouverture/fermeture | À activer si, pour ce moteur, 100 % veut dire fermé |
+| Inclinaison inversée | Même chose pour les lames ; visible seulement si le volet sait incliner ses lames |
+
+### Fenêtre, Pièce, Exposition au soleil, Automatisation
+
+Ces sections sont décrites dans la page de la fonction concernée :
+
+| Section | Page |
+|---------|------|
+| Fenêtre | [Fenêtres : verrouillage et aération](Fenetres) |
+| Pièce | [Soleil et températures](Soleil-et-temperatures) pour le capteur et les consignes ; [Règles et conditions](Regles-et-conditions#présence) pour l'occupation |
+| Exposition au soleil | [Soleil et températures](Soleil-et-temperatures) |
+| Automatisation | [Pause et commande manuelle](Pause-et-commande-manuelle) |
+
+En bas de la fiche, **Voir le journal de ce volet** ouvre le [Journal](Journal) filtré sur ce volet, et
+**Retirer le volet** l'enlève de CoverAutomatic sans toucher à l'entité `cover`.
+
+## L'onglet Façades
+
+![Liste des façades](images/facades-liste.png)
+
+Chaque carte rappelle l'orientation, les azimuts, l'élévation minimale et les volets rattachés. Le soleil à côté du
+nom indique que la façade est ensoleillée en ce moment.
+
+![Une façade](images/facade-carte.png)
+
+### Réglages d'une façade
+
+![Formulaire d'une façade](images/facade-edition.png)
+
+| Réglage | Effet |
+|---------|-------|
+| Nom | Nom affiché ; il sert aussi à nommer l'appareil « CoverAutomatic Façade *nom* » |
+| Orientation | Nord, Est, Sud ou Ouest. Sur une nouvelle façade, ce choix préremplit les azimuts : 90° de chaque côté de l'orientation, décalés de la rotation de la maison, sans le secteur où le soleil ne passe jamais à votre latitude |
+| Azimut début / Azimut fin | Relèvements réels, à la boussole, où le soleil arrive sur la façade et la quitte. Début = fin : cercle complet |
+| Élévation min. | Hauteur minimale du soleil pour que la façade compte comme ensoleillée. Utile quand un bâtiment, une haie ou un relief masque le soleil bas |
+| Volets associés | Volets de cette façade. Le nom entre crochets est la façade actuelle du volet : le cocher ici le déplace |
+
+Vous pouvez créer une façade par orientation, ou une par pièce si les masques diffèrent d'une fenêtre à l'autre :
+c'est ce qui permet de régler les azimuts au plus juste.
+
+## Exemple
+
+Une chambre au sud avec un volet roulant et une fenêtre de toit. Un avant-toit cache le soleil du matin jusqu'à 95°,
+et le voisin à l'ouest le cache à partir de 290°.
+
+1. Onglet **Façades** › **Ajouter une façade** : nom « Chambre », orientation Sud.
+2. Corrigez les azimuts proposés : début `95`, fin `290`. Laissez l'élévation à `0`.
+3. Cochez « Volet de la Chambre » et « Velux de la Chambre », puis **Enregistrer**.
+4. Dans une règle, la condition « Soleil sur la façade » sera vraie pour ces deux volets entre 95° et 290° d'azimut.
+
+Les heures d'arrivée et de départ du soleil calculées pour la façade sont disponibles comme entités : voir
+[Carte et entités](Carte-et-entites).
+
+## Sur téléphone
+
+![Onglet Volets sur téléphone](images/mobile-volets.png)
+
+## Voir aussi
+
+- [Règles et conditions](Regles-et-conditions)
+- [Paramètres › Maison](Parametres#maison) pour la rotation de la maison

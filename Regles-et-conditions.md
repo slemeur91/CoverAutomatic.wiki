@@ -1,0 +1,170 @@
+# Règles et conditions
+
+## À quoi ça sert
+
+Une règle dit : « **quand** ces conditions sont remplies, **ces volets** vont à **cette position** ».
+Toute l'automatisation tient dans la liste des règles et dans leur ordre.
+
+## Comment ça marche
+
+Pour chaque volet au statut Auto ou Aération, le moteur parcourt les règles et ne garde que celles qui :
+
+1. sont **activées** (interrupteur de la ligne) ;
+2. **visent ce volet** : le volet est coché, ou sa façade est cochée, ou la règle n'a aucune cible et s'adresse alors
+   à tous les volets ;
+3. appartiennent au **scénario actif** et n'y sont pas désactivées ;
+4. ont leurs **conditions remplies**.
+
+Parmi celles qui restent, **la plus haute dans la liste gagne**. Le volet prend sa position cible. Si aucune règle
+n'est remplie, le volet ne reçoit aucun ordre et reste où il est.
+
+Trois points à retenir :
+
+- Une règle **sans condition mais avec une cible** est toujours remplie. Placée tout en bas, elle sert de position par
+  défaut, par exemple « Fermer tout ».
+- Une règle **sans condition et sans cible** est considérée comme incomplète et ne s'applique jamais.
+- Une condition dont le capteur est **indisponible** n'est pas remplie, même inversée avec NON. Le moteur préfère ne
+  rien faire que d'agir sur une valeur inconnue.
+
+## La liste des règles
+
+![Liste des règles avec filtres, priorité et conditions résumées](images/regles-liste.png)
+
+| Élément | Rôle |
+|---------|------|
+| Filtres façade, volet, scénario | Réduisent la liste. L'ordre ne peut être modifié qu'une fois les filtres effacés |
+| Poignée et flèches ▲▼ | Changent la priorité. Le numéro `#1` est la règle la plus forte |
+| Pastille à gauche du nom | Verte quand la règle commande au moins un volet en ce moment |
+| Badge **Sécurité** | Voir [Règle de sécurité](Regle-de-securite) |
+| Interrupteur | Active ou désactive la règle dans tous les scénarios |
+| Dupliquer | Crée une copie juste en dessous, pratique comme point de départ |
+| Croix | Supprime la règle, après confirmation |
+
+Un clic sur une règle ouvre son éditeur sous la ligne.
+
+## Réglages d'une règle
+
+![Nom, position, façades et volets d'une règle](images/regle-cibles.png)
+
+| Réglage | Effet |
+|---------|-------|
+| Scénarios | Scénarios dans lesquels la règle existe. Tous sont cochés par défaut. Voir [Scénarios](Scenarios) |
+| Règle de sécurité | Voir [Règle de sécurité](Regle-de-securite) |
+| Nom | Nom affiché dans la liste, le journal et les entités |
+| Position cible | De 0 (fermé) à 100 (entièrement ouvert) |
+| Inclinaison cible | Angle des lames, de 0 à 100, pour les volets qui le permettent. Vide : les lames ne sont pas commandées |
+| Façades | La règle vise tous les volets de ces façades |
+| Volets | La règle vise ces volets en particulier. Façades et volets s'additionnent. Tout vide : tous les volets |
+
+## Les conditions
+
+![Conditions d'une règle : opérateur, condition dépliée, ajout de condition et de groupe](images/regle-conditions.png)
+
+| Élément | Rôle |
+|---------|------|
+| Opérateur des conditions | **ET** : toutes doivent être remplies. **OU** : une seule suffit |
+| NON | Inverse la condition |
+| remplie / non remplie | État de la condition à l'instant, avec la valeur lue. « dépend du contexte » : la réponse change d'un volet à l'autre (soleil sur la façade, température de la pièce, occupation) |
+| Flèches ▲▼ | Changent l'ordre d'affichage ; l'ordre n'a pas d'effet sur le résultat |
+| Ajouter une condition | Menu des conditions, classées par thème |
+| Ajouter un groupe | Crée un second bloc de conditions avec son propre opérateur |
+
+### Groupes
+
+Chaque groupe a son opérateur, et un opérateur général relie les groupes entre eux. Cela permet d'écrire
+`(A OU B) ET (C OU D)` ou `(A ET B) OU (C ET D)`. Un groupe vide est ignoré.
+
+### Soleil
+
+| Condition | Remplie quand | Paramètres |
+|-----------|---------------|------------|
+| Soleil sur la façade | Le soleil est dans le secteur de la façade du volet, en tenant compte de la température de la pièce si un capteur intérieur existe. Voir [Soleil et températures](Soleil-et-temperatures) | Aucun |
+| Élévation solaire supérieure à | Le soleil est plus haut que la valeur | Élévation en degrés (10 par défaut) |
+| Élévation solaire inférieure à | Le soleil est plus bas que la valeur | Élévation en degrés (60 par défaut) |
+
+### Température
+
+| Condition | Remplie quand | Paramètres |
+|-----------|---------------|------------|
+| Température extérieure supérieure à / inférieure à | Le capteur extérieur des Paramètres dépasse le seuil, avec l'hystérésis extérieure | Température en °C |
+| Température de la pièce | La pièce du volet est dans l'état choisi | Froide, Entre les consignes ou Chaude |
+| Air extérieur comparé à la pièce | L'air dehors est plus frais, ou plus chaud, que la pièce d'au moins l'écart indiqué | Sens et écart minimum en °C |
+
+L'hystérésis extérieure place le seuil saisi au milieu d'une zone neutre : avec un seuil de 28 °C et une hystérésis
+de 0,5 °C, « supérieure à » devient vraie au-dessus de 28,5 °C et ne redevient fausse qu'en dessous de 27,5 °C.
+
+### Présence
+
+| Condition | Remplie quand | Paramètres |
+|-----------|---------------|------------|
+| Pièce occupée | Le capteur d'occupation du volet est dans un des états « pièce occupée » | Aucun ; le capteur se choisit dans la fiche du volet, section Pièce |
+
+![Section Pièce de la fiche d'un volet : consignes et occupation](images/volet-piece.png)
+
+| Réglage de la fiche | Effet |
+|---------------------|-------|
+| Capteur d'occupation | N'importe quelle entité : détecteur de présence, `input_select`, personne… |
+| États = pièce occupée | Cliquez sur les états qui veulent dire « occupée ». Sans choix, les états reconnus sont `on`, `home`, `Présent`, `occupied`, `detected` |
+
+Avec NON, la condition permet par exemple de n'ouvrir un volet que si la chambre est libre.
+
+### Horaires
+
+| Condition | Remplie | Paramètres |
+|-----------|---------|------------|
+| Heure comprise entre | Entre les deux heures ; la plage peut passer minuit | Heure de début, heure de fin |
+| Après / avant l'aube | L'aube est le début du crépuscule civil, soleil à 6° sous l'horizon, avant le lever | Décalage en minutes |
+| Après / avant le lever du soleil | | Décalage en minutes |
+| Après / avant le coucher du soleil | | Décalage en minutes |
+| Après / avant le crépuscule | Le crépuscule est la fin du crépuscule civil, après le coucher | Décalage en minutes |
+| Jour de la semaine | Le jour courant est coché | Jours |
+| Capteur jour ouvré | Le capteur jour ouvré des Paramètres est dans l'état choisi | Jour ouvré ou non ouvré |
+
+Un décalage négatif avance l'événement : « Avant le coucher du soleil » avec `-60` s'arrête une heure avant le
+coucher. L'aide sous chaque condition rappelle la plage exacte couverte et sa condition complémentaire.
+
+### Météo
+
+| Condition | Remplie quand | Paramètres |
+|-----------|---------------|------------|
+| La météo est | L'entité météo des Paramètres est dans un des états cochés | Un ou plusieurs états : ensoleillé, nuageux, pluvieux, orage… |
+
+### Entités
+
+Ces conditions sont évaluées par Home Assistant lui-même, au même format que la section `condition:` d'une
+automatisation. Les règles réagissent aussitôt aux changements des entités qu'elles surveillent.
+
+| Condition | Usage |
+|-----------|-------|
+| État d'une entité | Formulaire : entité, attribut éventuel, *est* ou *n'est pas*, un ou plusieurs états, durée minimale |
+| Valeur numérique d'une entité | Formulaire : entité, attribut éventuel, *au-dessus de*, *en dessous de* ou *entre* |
+| Condition Home Assistant (YAML) | N'importe quelle condition d'automatisation : modèle, zone, appareil, `and` / `or` / `not` imbriqués |
+
+Chaque condition bascule entre **Formulaire** et **YAML**. Elle est vérifiée pendant la saisie : « Condition valide »
+apparaît en vert, et une condition invalide est conservée mais n'est jamais remplie.
+
+```yaml
+condition: state
+entity_id: person.moi
+state: not_home
+for: "00:15:00"
+```
+
+## Exemple
+
+Occulter la façade sud quand il fait chaud dehors, sans gêner l'ouverture du matin.
+
+| Ordre | Règle | Cible | Conditions | Position |
+|-------|-------|-------|------------|----------|
+| #1 | Protection chaleur Sud | Façade Sud | Soleil sur la façade **ET** Température extérieure supérieure à 28 | 30 |
+| #2 | Ouvrir le jour | Tous les volets | Après le lever du soleil **ET** Avant le coucher du soleil | 100 |
+| #3 | Fermer tout | Tous les volets cochés | Aucune | 0 |
+
+À 15 h en juillet, les volets sud remplissent les règles #1, #2 et #3 : #1 gagne, ils descendent à 30 %. Les volets
+nord ne remplissent que #2 et #3 : ils restent ouverts. Le soir, #2 n'est plus remplie, #3 ferme tout.
+
+## Voir aussi
+
+- [Règle de sécurité](Regle-de-securite)
+- [Scénarios](Scenarios)
+- [Journal](Journal) pour vérifier quelle règle a agi

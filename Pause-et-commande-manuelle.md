@@ -1,0 +1,122 @@
+# Pause et commande manuelle
+
+## À quoi ça sert
+
+Quand vous bougez un volet à la main, c'est que vous le voulez là. CoverAutomatic le remarque, **met ce volet en
+pause** et vous laisse tranquille un moment, au lieu de le remettre en place une minute plus tard.
+
+## Comment ça marche
+
+### Détection d'une commande manuelle
+
+CoverAutomatic retient la position qu'il a demandée à chaque volet. Si le volet se retrouve ailleurs, de plus de 2 %
+en position ou en inclinaison, sans que CoverAutomatic l'ait commandé, c'est une commande manuelle : interrupteur
+mural, télécommande, autre automatisation, interface de Home Assistant.
+
+Pour ne pas confondre avec son propre mouvement, il attend la fin de la course avant de juger :
+
+- le volet n'est pas examiné tant qu'il annonce `opening` ou `closing` ;
+- après chacune de ses commandes, il patiente la **durée de course du volet + 5 s**, et au moins **30 s** ;
+- si le volet n'a pas réagi du tout, la commande est considérée comme perdue et renvoyée, deux fois au plus.
+
+### Pendant la pause
+
+- Le statut passe à **En pause**, pour la durée de pause du volet ou celle des Paramètres.
+- Les règles ordinaires ne le commandent plus. Les [règles de sécurité](Regle-de-securite), le
+  [verrouillage fenêtre](Fenetres) et la [protection vent](Protection-vent) gardent la main.
+- Vous pouvez continuer à bouger le volet à la main : la fin de la pause ne change pas.
+
+### Fin de la pause
+
+| Fin | Détail |
+|-----|--------|
+| Durée écoulée | Le volet repasse en Auto et rejoint la position de sa règle |
+| Position conforme à la règle | Option « Reprendre quand la position correspond à la règle » : la pause s'arrête dès que le volet est à la position demandée par sa règle |
+| Reprise manuelle | Bouton de reprise du panneau ou de la carte, « Tout reprendre », services `resume` et `resume_all` |
+| Fenêtre ouverte | Le verrouillage annule la pause |
+
+La reprise sur position conforme couvre deux cas : vous avez remis le volet en place vous-même, ou la règle a changé
+et demande maintenant la position où vous l'avez laissé. Elle n'est vérifiée qu'une fois le volet immobile depuis
+30 s, au moins 1 minute après le début de la pause, et ne s'applique pas aux pauses demandées par un service.
+
+### Pause, Manuel, interrupteur général : trois choses différentes
+
+| | Déclenchement | Durée | Ce qui agit encore |
+|---|---------------|-------|--------------------|
+| **En pause** | Commande manuelle, ou service `pause` | Temporaire | Sécurité, fenêtre, vent |
+| **Manuel** | « Automatisation activée » coupée sur le volet | Jusqu'à réactivation | Sécurité, fenêtre, vent |
+| **Interrupteur général** coupé | Interrupteur « Automatisation » de l'en-tête | Jusqu'à réactivation | Sécurité, fenêtre, vent |
+
+## Réglages
+
+### Paramètres › Automatisation › Pause après une commande manuelle
+
+![Pause après une commande manuelle](images/parametres-automatisation-pause.png)
+
+| Réglage | Effet | Par défaut |
+|---------|-------|-----------|
+| Durée de pause par défaut (min) | Durée de la pause après une commande manuelle | 10 (1 à 480) |
+| Reprendre quand la position correspond à la règle | Termine la pause dès que le volet est revenu à la position de sa règle. La durée de pause reste le maximum | Cochée |
+
+### Paramètres › Automatisation › Mouvements
+
+Ces réglages limitent les mouvements inutiles ; ils n'ont rien à voir avec la pause mais expliquent souvent pourquoi
+un volet ne bouge pas tout de suite.
+
+![Mouvements](images/parametres-automatisation-mouvements.png)
+
+| Réglage | Effet | Par défaut |
+|---------|-------|-----------|
+| Variation de position min. par défaut (%) | Un écart plus petit entre position actuelle et cible n'est pas exécuté. Les fins de course 0 et 100 le sont toujours | 5 (1 à 50) |
+| Délai min. entre changements par défaut (s) | Temps minimal entre deux mouvements d'un même volet, pour ménager le moteur. Ignoré au retour d'un verrouillage, d'une aération ou d'une protection vent | 300 (60 à 3600) |
+| Délai entre commandes (s) | Attente entre deux volets quand plusieurs bougent ensemble. 0,3 à 0,5 recommandé en Z-Wave ou Zigbee | 0 (0 à 2) |
+| Durée de course par défaut (s) | Durée de course des volets sans valeur saisie et pas encore mesurés | Vide : attente de 30 s |
+
+### Fiche du volet › Automatisation
+
+![Section Automatisation de la fiche d'un volet](images/volet-automatisation.png)
+
+| Réglage | Effet | Vide |
+|---------|-------|------|
+| Durée de pause (min) | Durée de pause propre à ce volet | Valeur des Paramètres |
+| Reprendre quand la position correspond à la règle | Global, Activé ou Désactivé | |
+| Variation de position min. (%) | Écart minimal propre à ce volet | Valeur des Paramètres |
+| Délai min. entre changements (s) | Délai propre à ce volet | Valeur des Paramètres |
+| Durée de course (s) | Temps d'une course complète de 0 à 100 % | Valeur mesurée, sinon défaut des Paramètres |
+
+Sous la durée de course, deux lignes indiquent la valeur **mesurée** automatiquement lors des déplacements du volet
+et la valeur réellement **utilisée**, avec l'attente qui en découle avant de détecter une commande manuelle.
+**Réinitialiser** efface la mesure. Ordre retenu : valeur saisie, puis mesurée, puis défaut des Paramètres.
+
+## Services
+
+| Service | Effet |
+|---------|-------|
+| `cover_automatic.pause` | Met un volet en pause pour sa durée de pause. Ignoré si le volet est Verrouillé, en Protection vent ou en Manuel |
+| `cover_automatic.resume` | Termine la pause d'un volet |
+| `cover_automatic.pause_all` | Met tous les volets en pause |
+| `cover_automatic.resume_all` | Termine toutes les pauses |
+
+```yaml
+action: cover_automatic.pause
+data:
+  entity_id: cover.volet_du_salon
+```
+
+## Exemple
+
+Volet du salon, durée de pause 90 min, règle active « Ouvrir le jour » à 100 %.
+
+| Heure | Événement | Statut |
+|-------|-----------|--------|
+| 14:00 | Vous descendez le volet à 40 % à l'interrupteur | En pause jusqu'à 15:30 |
+| 14:05 | Le soleil arrive, « Fermer en été » demande 0 % | En pause, le volet reste à 40 % |
+| 14:20 | Vous descendez le volet à 0 % | En pause, toujours jusqu'à 15:30 |
+| 14:21 | Volet immobile, à la position de sa règle | **Auto** : reprise automatique |
+
+Sans l'option de reprise, le volet serait resté en pause jusqu'à 15:30 et n'aurait pas suivi la règle suivante avant cette heure.
+
+## Voir aussi
+
+- [Dépannage](Depannage#un-volet-passe-soudain-en-pause)
+- [Carte et entités](Carte-et-entites) pour le capteur « Fin de pause »

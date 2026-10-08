@@ -1,0 +1,73 @@
+# Journal
+
+## À quoi ça sert
+
+Répondre à la question « **pourquoi ce volet a-t-il bougé ?** », ou « pourquoi n'a-t-il pas bougé ? ». Le journal
+garde la trace de chaque décision de CoverAutomatic.
+
+## Comment ça marche
+
+- Chaque mouvement commandé, changement de statut, changement de règle et événement de vent est enregistré avec son
+  heure.
+- Les entrées sont conservées **3 jours**, puis effacées automatiquement.
+- Le journal du panneau est indépendant du journal de bord de Home Assistant. L'option « Écrire dans le journal de
+  bord » y recopie les événements principaux : voir [Paramètres › Automatisation](Parametres#journal-et-mises-à-jour).
+
+## L'onglet Journal
+
+![Onglet Journal : filtres par type et par volet, liste des événements](images/journal.png)
+
+| Élément | Rôle |
+|---------|------|
+| Tout, Position, Statut, Règle, Vent | Filtre par type d'événement |
+| Volet | Filtre sur un volet. Les événements globaux de vent restent affichés |
+| Vider le journal | Efface les entrées, après confirmation |
+| Heure, Événement, Volet, Détails | Les entrées, la plus récente en haut |
+
+Le bouton **Voir le journal de ce volet**, en bas de la fiche d'un volet, ouvre le journal déjà filtré.
+
+## Lire les événements
+
+| Type | Détails affichés | Signification |
+|------|------------------|---------------|
+| **Règle** | `Fermer tout → 0 %` | Une nouvelle règle commande le volet, avec sa position cible |
+| **Position** | `0 % → 100 %` | CoverAutomatic a envoyé un ordre de mouvement |
+| **Statut** | `Auto → En pause` | Commande manuelle détectée |
+| **Statut** | `En pause → Auto` | Fin de la pause |
+| **Statut** | `Auto → Verrouillé` | Fenêtre ouverte |
+| **Statut** | `Verrouillé → Déverrouillé` | Fenêtre refermée, le volet retourne à sa règle |
+| **Statut** | `Auto → Aération` | Fenêtre basculée |
+| **Statut** | `Règle de sécurité … prend la main` / `terminée` | Début et fin de l'action d'une [règle de sécurité](Regle-de-securite) |
+| **Statut** | `Verrouillé conservé : capteur … indisponible` | Le capteur de fenêtre ne répond plus, le statut est gardé par précaution |
+| **Statut** | `Mouvement vers … % retenu : état de la fenêtre inconnu` | Un ordre de fermeture a été bloqué faute de connaître l'état de la fenêtre |
+| **Statut** | `Capteur de fenêtre … introuvable : ignoré` | Le capteur configuré n'existe plus dans Home Assistant |
+| **Vent** | `Activée (72 ≥ 70)` / `Désactivée (64 ≤ 65)` | Début et fin de la [protection vent](Protection-vent) |
+
+## Quand un volet ne bouge pas
+
+Un mouvement différé n'est pas écrit dans le journal. Il est signalé par un petit badge ↕ à côté de la position, dans
+l'onglet **Volets** ; l'explication s'affiche au survol :
+
+| Indication | Signification |
+|------------|---------------|
+| Changement de position trop faible | L'écart avec la cible est inférieur à la variation de position minimale |
+| Trop tôt depuis le dernier changement | Le délai minimal entre deux mouvements n'est pas écoulé ; le mouvement aura lieu ensuite |
+
+## Exemple
+
+Ce matin, le volet de la chambre s'est ouvert à 8 h 22 alors que vous dormiez encore. Filtrez sur ce volet :
+
+| Heure | Événement | Détails |
+|-------|-----------|---------|
+| 08:22:22 | Règle | Ouvrir le Jour en Été → 100 % |
+| 08:22:19 | Statut | Verrouillé → Déverrouillé |
+| 23:10:04 | Statut | Auto → Verrouillé |
+
+Lecture de bas en haut : la fenêtre a été ouverte la veille à 23 h 10, ce qui a verrouillé le volet. Elle a été
+refermée à 8 h 22 ; le volet, de nouveau en Auto, a rejoint aussitôt la position de la règle du jour. Pour l'éviter,
+ajoutez à la règle une condition « Pièce occupée » inversée avec NON.
+
+## Voir aussi
+
+- [Dépannage](Depannage)
+- [Pause et commande manuelle](Pause-et-commande-manuelle)
