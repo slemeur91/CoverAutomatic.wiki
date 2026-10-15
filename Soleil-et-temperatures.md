@@ -4,40 +4,63 @@
 
 Fermer un volet dès que le soleil touche la façade est rarement ce qu'on veut : en hiver ce soleil chauffe
 gratuitement, en été il faut l'arrêter avant que la pièce ne monte. CoverAutomatic fait dépendre la condition
-**« Soleil sur la façade »** de la température de la pièce, pour ne fermer que lorsque c'est utile.
+**« Soleil sur la façade »** de la température de la pièce, et permet deux comportements différents grâce aux
+**profils A et B** : par exemple un pour l'été, un pour l'hiver.
 
 ## Comment ça marche
 
-### 1. Le soleil est-il sur la façade ?
+Ces réglages ne commandent aucun volet. Ils changent seulement la réponse de la condition « Soleil sur la façade »
+(« soleil » ou « pas de soleil »), quand une règle l'utilise. C'est la règle qui actionne le volet.
 
-Oui si son azimut est dans le secteur de la façade et son élévation au-dessus du minimum
-(voir [Volets et façades](Volets-et-facades)). Sinon la condition répond « pas de soleil » et tout s'arrête là.
+Ils ne s'appliquent que lorsque le capteur de température intérieure, global ou spécifique au volet, est défini.
+Pour les autres volets, seule la position du soleil est prise en compte.
 
-### 2. Quel est l'état de la pièce ?
+### Les trois informations utilisées
 
-Si le volet a un capteur de température intérieure, le sien ou le capteur global, la pièce est classée :
+| Information | Rôle |
+|-------------|------|
+| **Position du soleil** | Le soleil est-il sur la façade (azimut et hauteur, voir [Volets et façades](Volets-et-facades)) ? S'il n'y est pas, la réponse est toujours « pas de soleil » et le reste n'est pas regardé |
+| **Température actuelle de la pièce** | Comparée aux consignes du profil du scénario actif |
+| **Ensoleillement** | Capteur de luminosité, de rayonnement ou d'UV. Il ne sert qu'à l'option « Seulement en cas de fort ensoleillement » |
 
-| État | Quand | Nom dans les entités |
-|------|-------|----------------------|
-| **Froide** | Température ≤ consigne froide | Froid |
-| **Confortable** | Entre les deux consignes | Confort |
-| **Chaude** | Température ≥ consigne chaude | Chaud |
+### Les profils A et B
 
-Sans capteur intérieur, seule la position du soleil compte.
+- Chaque scénario utilise le **profil A**, le **profil B** ou **aucun profil**. La répartition se choisit dans
+  **Paramètres › Capteurs**.
+- Chaque profil a ses consignes froide et chaude, son hystérésis et ses deux réglages « Soleil sur la façade ».
+- Le profil du scénario actif s'applique. En changeant de scénario, les consignes changent aussitôt et l'état de
+  chaque pièce est recalculé.
+- Pour un scénario qui n'est sur aucun profil, il n'y a pas de consignes : « Température de la pièce » n'est jamais
+  remplie et « Soleil sur la façade » ne suit que la position du soleil.
 
-### 3. Quelle réponse donne la condition ?
+### L'état de la pièce
+
+| État | Quand | Nom dans l'entité « Mode confort » |
+|------|-------|-------------------------------------|
+| **Trop froide** | Température ≤ consigne froide | Trop froide |
+| **Tempérée** | Entre les deux consignes | Tempérée |
+| **Trop chaude** | Température ≥ consigne chaude | Trop chaude |
+
+L'hystérésis évite qu'une pièce proche d'une consigne change d'état à chaque mesure : une pièce trop froide ne
+redevient tempérée qu'une fois remontée de cette valeur au-dessus de la consigne froide, et de même en descendant
+depuis la consigne chaude.
+
+### La réponse quand le soleil est sur la façade
+
+| Pièce | Réponse |
+|-------|---------|
+| **Trop froide** | Case « Action sur consigne de température froide » cochée : « pas de soleil ». Décochée : « soleil » |
+| **Tempérée** | Selon le choix « Action en pièce tempérée » : « Dès que le soleil est sur la façade » → « soleil » ; « Jamais » → « pas de soleil » ; « Seulement en cas de fort ensoleillement » → « soleil » si le capteur d'ensoleillement dépasse son seuil |
+| **Trop chaude** | Toujours « soleil » |
 
 ![Tableau « Comment ça marche ? » des Paramètres, calculé avec vos réglages](images/parametres-soleil-explication.png)
 
-Ce tableau est affiché dans **Paramètres › Exposition au soleil › Comment ça marche ?** avec vos propres consignes.
+### Selon vos règles
 
-- Pièce **froide** : selon la case « laisser le soleil chauffer ».
-- Pièce **confortable** : selon le choix « Action entre les consignes ».
-- Pièce **chaude** : toujours « soleil ».
-
-Ces réglages ne font que changer la réponse de la condition. Ils n'ouvrent ni ne ferment rien par eux-mêmes : il
-faut une règle « fermer si soleil » pour que le volet bouge. À l'inverse, si une de vos règles **ouvre** les volets
-quand il y a du soleil, laissez tout désactivé, sinon elle ne s'appliquerait plus quand la pièce est froide.
+- Règle qui **ferme** au soleil : ces réglages évitent de fermer quand ce n'est pas utile (pièce trop froide, ou
+  tempérée).
+- Règle qui **ouvre** au soleil (en hiver par exemple) : laissez la case décochée et choisissez « Dès que le soleil
+  est sur la façade ». Sinon, la règle ne s'appliquera pas dans une pièce trop froide ou tempérée.
 
 ### Capteur intérieur indisponible
 
@@ -48,35 +71,44 @@ mesure fiable.
 
 ### Consignes de température – Paramètres › Capteurs
 
+Le capteur intérieur global est commun aux deux profils. Les consignes se règlent dans deux colonnes, profil A à
+gauche et profil B à droite.
+
 ![Consignes de température intérieure](images/parametres-capteurs-consignes.png)
 
 | Réglage | Effet | Par défaut |
 |---------|-------|-----------|
 | Capteur de température intérieure (global) | Utilisé pour les volets qui n'ont pas leur propre capteur | Aucun |
-| Consigne de température froide | En dessous : pièce froide | 21 °C |
-| Consigne de température chaude | Au-dessus : pièce chaude. Doit être supérieure à la consigne froide | 25 °C |
-| ou entité | La consigne suit une entité (`input_number`, capteur…). Le nombre saisi sert de secours si l'entité est indisponible | Aucune |
-| Hystérésis – entre les consignes | Évite qu'une pièce proche d'une consigne change d'état à chaque mesure | 1 °C (0,1 à 5) |
-| Couleurs de la température | Couleurs de la colonne Temp. : selon l'action à faire (froid en rouge, à chauffer) ou selon la température (froid en bleu) | Selon l'action à faire |
+| Scénarios (par profil) | Un clic ajoute le scénario au profil (il quitte l'autre) ou l'en retire. Une ligne liste les scénarios sans profil. Un nouveau scénario rejoint le profil A | Tous en A |
+| Consigne de température froide | Jusqu'à cette valeur : pièce trop froide | A : 21 °C · B : 22 °C |
+| Consigne de température chaude | À partir de cette valeur : pièce trop chaude. Doit être supérieure à la consigne froide | A : 23 °C · B : 24 °C |
+| Hystérésis – entre les consignes | Voir « L'état de la pièce » ci-dessus | 1 °C (0,1 à 5) |
+| Couleurs de la température | Commun aux deux profils. Selon l'action à faire (trop froide en rouge, à chauffer) ou selon la température (trop froide en bleu) | Selon l'action à faire |
 
-L'hystérésis ne déplace pas les consignes, elle n'agit qu'au retour :
+Une colonne sans scénario est grisée : ses valeurs sont conservées mais inactives.
+
+Les consignes et l'hystérésis de chaque profil existent aussi comme entités `number` : voir
+[Carte et entités](Carte-et-entites).
 
 ![Hystérésis entre les consignes, avec vos valeurs](images/parametres-capteurs-hysteresis.png)
 
 ### Soleil sur la façade – Paramètres › Exposition au soleil
 
+Un encadré d'aide reprend le fonctionnement décrit ci-dessus. Les deux réglages se font ensuite dans deux colonnes,
+une par profil ; les scénarios de chaque profil y sont rappelés en lecture seule.
+
 ![Réglages Soleil sur la façade](images/parametres-soleil-facade.png)
 
 | Réglage | Effet | Par défaut |
 |---------|-------|-----------|
-| Action sur consigne de température froide : laisser le soleil chauffer | Cochée : pièce froide, la condition répond « pas de soleil », les règles de fermeture ne ferment pas | Cochée |
-| Dès que le soleil est sur la façade | Pièce confortable : « soleil » dès que le soleil est là. Le volet ferme comme si la pièce était chaude | |
-| Jamais (attendre que la pièce devienne trop chaude) | Pièce confortable : « pas de soleil ». Le volet ne ferme qu'une fois la consigne chaude atteinte | |
-| Seulement en cas de fort ensoleillement | Pièce confortable : « soleil » seulement si le capteur d'ensoleillement dépasse son seuil. Le volet ferme avant que la pièce ne chauffe | Sélectionné |
+| Action sur consigne de température froide | Pièce trop froide. Cochée : réponse « pas de soleil ». Décochée : selon la position du soleil | Cochée |
+| Action en pièce tempérée : **Dès que le soleil est sur la façade** | Réponse « soleil » dès que le soleil est sur la façade | |
+| Action en pièce tempérée : **Jamais (attendre que la pièce devienne trop chaude)** | Réponse « pas de soleil » tant que la pièce n'est pas trop chaude | |
+| Action en pièce tempérée : **Seulement en cas de fort ensoleillement** | Réponse « soleil » si le capteur d'ensoleillement dépasse son seuil | Sélectionné |
 
 ### Ensoleillement – Paramètres › Exposition au soleil
 
-Ce bloc ne sert qu'à l'option « Seulement en cas de fort ensoleillement ».
+Ce bloc, commun aux deux profils, ne sert qu'à l'option « Seulement en cas de fort ensoleillement ».
 
 ![Capteur d'ensoleillement, seuil et hystérésis](images/parametres-soleil-ensoleillement.png)
 
@@ -85,43 +117,56 @@ Ce bloc ne sert qu'à l'option « Seulement en cas de fort ensoleillement ».
 | Capteur d'ensoleillement | Luminosité en lux, production solaire en W, irradiance en W/m², indice UV… L'unité affichée est celle du capteur | Aucun |
 | Fort ensoleillement au-dessus de | Seuil du fort ensoleillement | 0 |
 | ou entité | Le seuil suit une entité ; le nombre saisi sert de secours | Aucune |
-| Hystérésis – seuil d'ensoleillement | Le seuil devient le milieu d'une zone neutre : le fort ensoleillement commence au-dessus de seuil + hystérésis et s'arrête en dessous de seuil − hystérésis. Un nuage passager ne rouvre pas les volets. Doit rester inférieure au seuil | 0 |
+| Hystérésis – seuil d'ensoleillement | Le seuil devient le milieu d'une zone neutre : le fort ensoleillement commence au-dessus de seuil + hystérésis et s'arrête en dessous de seuil − hystérésis. Doit rester inférieure au seuil | 0 |
 
 Sans capteur d'ensoleillement, l'option « Seulement en cas de fort ensoleillement » se comporte comme « Jamais ».
 
 ## Réglages par volet
 
-Chaque volet peut avoir son capteur, ses consignes et son comportement, dans sa fiche.
+Dans la fiche d'un volet, section **Pièce** :
 
-![Section Exposition au soleil de la fiche d'un volet](images/volet-soleil.png)
+| Réglage | Effet |
+|---------|-------|
+| Capteur de température intérieure | Capteur de la pièce ; remplace le capteur global |
+| Profil A : consignes froide et chaude, hystérésis | Propres à la pièce ; vide = valeur globale du profil A |
+| Profil B : consignes froide et chaude, hystérésis | Propres à la pièce ; vide = valeur globale du profil B |
 
-| Section | Réglage | Effet |
-|---------|---------|-------|
-| Pièce | Capteur de température intérieure | Capteur de la pièce ; remplace le capteur global |
-| Pièce | Consignes froide et chaude, nombre ou entité | Propres à la pièce ; vide = valeurs des Paramètres |
-| Exposition au soleil | Action sur consigne froide | Global, Activé ou Désactivé |
-| Exposition au soleil | Action entre les consignes | Global, ou l'un des trois comportements |
+Si une consigne propre au volet devient incohérente avec une valeur générale modifiée ensuite (froide ≥ chaude), un
+avertissement s'affiche dans le bloc du profil et les consignes générales du profil s'appliquent. Corrigez ou videz
+les champs.
 
-« Global » suit la valeur des Paramètres, rappelée entre parenthèses.
+Les réglages « Soleil sur la façade » sont uniquement globaux, par profil.
 
 ## Exemple
 
-Un salon au sud, consignes 21 °C et 25 °C, règle « Fermer en été » : *Soleil sur la façade* → 0 %. Réglages : case
-« laisser le soleil chauffer » cochée, option « Seulement en cas de fort ensoleillement », seuil à 40 000 lux.
+Une maison avec un scénario Été en profil A et un scénario Hiver en profil B.
 
-| Situation | Pièce | Réponse de la condition | Volet |
-|-----------|-------|-------------------------|-------|
-| Matin de mars, 19 °C, plein soleil | Froide | pas de soleil | Reste ouvert, le soleil chauffe |
-| Mai, 23 °C, soleil voilé à 15 000 lux | Confortable | pas de soleil | Reste ouvert |
-| Mai, 23 °C, plein soleil à 60 000 lux | Confortable | soleil | Ferme avant que la pièce ne chauffe |
-| Juillet, 26 °C, soleil voilé | Chaude | soleil | Ferme |
+| | Profil A – Été | Profil B – Hiver |
+|---|---|---|
+| Consignes | 21 / 23 °C | 22 / 24 °C |
+| Action sur consigne de température froide | Cochée | Décochée |
+| Action en pièce tempérée | Jamais | Dès que le soleil est sur la façade |
+| Règle utilisée | « Fermer en été » : *Soleil sur la façade* → 0 % | « Ouvrir en hiver » : *Soleil sur la façade* → 100 % |
+
+| Situation | Pièce | Réponse | Volet |
+|-----------|-------|---------|-------|
+| Été, 20 °C, plein soleil | Trop froide | pas de soleil | Ne ferme pas |
+| Été, 22 °C, plein soleil | Tempérée | pas de soleil | Ne ferme pas encore |
+| Été, 23,5 °C, plein soleil | Trop chaude | soleil | Ferme |
+| Hiver, 19 °C, plein soleil | Trop froide | soleil | S'ouvre, le soleil chauffe |
+| Hiver, 23 °C, plein soleil | Tempérée | soleil | S'ouvre |
+
+En hiver, une pièce trop chaude répond aussi « soleil » : pour ne pas ouvrir une pièce qui surchauffe, ajoutez à la
+règle d'hiver la condition « Température de la pièce : Trop chaude » inversée avec **NON**.
 
 ## Autres conditions liées à la température
 
 Les conditions « Température de la pièce », « Température extérieure » et « Air extérieur comparé à la pièce »
-utilisent les mêmes capteurs et consignes : voir [Règles et conditions](Regles-et-conditions#température).
+utilisent les mêmes capteurs ; la première suit aussi les consignes du profil actif. Voir
+[Règles et conditions](Regles-et-conditions#température).
 
 ## Voir aussi
 
 - [Paramètres › Capteurs](Parametres#capteurs) et [Paramètres › Exposition au soleil](Parametres#exposition-au-soleil)
+- [Scénarios](Scenarios)
 - [Dépannage](Depannage#une-règle-de-soleil-nocculte-pas)

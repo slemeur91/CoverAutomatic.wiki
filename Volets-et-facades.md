@@ -50,15 +50,14 @@ La fiche s'ouvre à droite, en sections repliables. Un champ laissé vide repren
 | Inverser le sens ouverture/fermeture | À activer si, pour ce moteur, 100 % veut dire fermé |
 | Inclinaison inversée | Même chose pour les lames ; visible seulement si le volet sait incliner ses lames |
 
-### Fenêtre, Pièce, Exposition au soleil, Automatisation
+### Fenêtre, Pièce, Automatisation
 
 Ces sections sont décrites dans la page de la fonction concernée :
 
 | Section | Page |
 |---------|------|
 | Fenêtre | [Fenêtres : verrouillage et aération](Fenetres) |
-| Pièce | [Soleil et températures](Soleil-et-temperatures) pour le capteur et les consignes ; [Règles et conditions](Regles-et-conditions#présence) pour l'occupation |
-| Exposition au soleil | [Soleil et températures](Soleil-et-temperatures) |
+| Pièce | [Soleil et températures](Soleil-et-temperatures#réglages-par-volet) pour le capteur et les consignes des profils A et B ; [Règles et conditions](Regles-et-conditions#présence) pour l'occupation |
 | Automatisation | [Pause et commande manuelle](Pause-et-commande-manuelle) |
 
 En bas de la fiche, **Voir le journal de ce volet** ouvre le [Journal](Journal) filtré sur ce volet, et

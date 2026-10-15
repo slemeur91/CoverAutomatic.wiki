@@ -58,7 +58,7 @@ show_header: false
 | `sensor` Règle active | Nom de la règle qui commande le volet |
 | `sensor` Position cible | Position demandée par la règle active, en % |
 | `sensor` Position (échelle des règles) | Position actuelle avec 0 = fermé, y compris pour un volet inversé |
-| `sensor` Mode confort | Froid, Confort ou Chaud, selon la température de la pièce et les consignes |
+| `sensor` Mode confort | Trop froide, Tempérée ou Trop chaude, selon la température de la pièce et les consignes du profil actif ; inconnu pour un scénario sans profil |
 | `sensor` Fin de pause | Heure de fin de la pause en cours |
 
 Le capteur **Statut** porte en attributs la règle (`rule_name`, `rule_id`), la position cible (`target_position`) et
@@ -82,6 +82,9 @@ la façade. Elles sont vides les jours où le soleil n'atteint pas la façade.
 |--------|--------|
 | `switch` CoverAutomatic | Interrupteur général. Coupé, les protections fenêtre, la protection vent et les règles de sécurité restent actives |
 | `select` Scénario | Scénario actif ; le changer change de scénario |
+| `number` Consigne froide A / B | Consigne froide de chaque profil, modifiable depuis Home Assistant. Doit rester inférieure à la consigne chaude |
+| `number` Consigne chaude A / B | Consigne chaude de chaque profil |
+| `number` Hystérésis des consignes A / B | Hystérésis de chaque profil (0,1 à 5 °C) |
 | `binary_sensor` Protection vent | Activé pendant la protection ; vitesse, seuil et hystérésis en attributs |
 | `sensor` Volets en pause | Nombre de volets en pause, leurs noms en attribut |
 | `sensor` Volets en manuel | Nombre de volets dont l'automatisation est coupée |

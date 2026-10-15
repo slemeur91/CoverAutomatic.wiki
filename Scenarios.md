@@ -83,7 +83,15 @@ actions:
 Le scénario **Cinéma** de l'exemple peut ne contenir qu'une règle « fermer le salon », et **Manuel** aucune règle
 ordinaire : les volets ne bougent alors plus que par vos commandes et par les règles de sécurité.
 
+## Scénarios et profils de consignes
+
+Chaque scénario peut aussi être rattaché au **profil A**, au **profil B** ou à aucun profil, dans
+**Paramètres › Capteurs**. Le profil fixe les consignes de température et le comportement de « Soleil sur la façade »
+pendant ce scénario : par exemple un comportement pour l'été, un autre pour l'hiver. Un scénario sans profil n'a pas
+de consignes. Voir [Soleil et températures](Soleil-et-temperatures#les-profils-a-et-b).
+
 ## Voir aussi
 
 - [Règles et conditions](Regles-et-conditions)
 - [Règle de sécurité](Regle-de-securite)
+- [Soleil et températures](Soleil-et-temperatures)

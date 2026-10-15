@@ -20,7 +20,7 @@ Cette documentation décrit la version **2.0.5**.
 | [Règle de sécurité](Regle-de-securite) | Les règles qui agissent même en pause ou en manuel (alarme incendie…) |
 | [Scénarios](Scenarios) | Changer de jeu de règles d'un geste : Été, Hiver, Vacances… |
 | [Fenêtres : verrouillage et aération](Fenetres) | Ne jamais fermer un volet sur une fenêtre ouverte, garder un passage d'air |
-| [Soleil et températures](Soleil-et-temperatures) | « Soleil sur la façade », consignes froide et chaude, fort ensoleillement |
+| [Soleil et températures](Soleil-et-temperatures) | « Soleil sur la façade », profils A et B (été / hiver), consignes froide et chaude, fort ensoleillement |
 | [Protection vent](Protection-vent) | Mettre tous les volets à l'abri au-delà d'un seuil de vent |
 | [Pause et commande manuelle](Pause-et-commande-manuelle) | Ce qui se passe quand vous bougez un volet à la main |
 | [Paramètres](Parametres) | Le menu Paramètres, item par item |

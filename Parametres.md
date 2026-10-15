@@ -54,16 +54,23 @@ Trois blocs : la température intérieure et ses consignes, la température ext�
 
 ### Consignes de température intérieure
 
+Le capteur global est commun. Les consignes se règlent dans deux colonnes : **profil A** à gauche, **profil B** à
+droite. Chaque scénario utilise le profil A, le profil B ou aucun profil ; le profil du scénario actif s'applique.
+
 ![Paramètres › Capteurs › Consignes de température intérieure](images/parametres-capteurs-consignes.png)
 
 | Réglage | Effet | Par défaut |
 |---------|-------|-----------|
 | Capteur de température intérieure (global) (°C) | Sert aux volets sans capteur propre, pour les consignes et « Soleil sur la façade » | Aucun |
-| Consigne de température froide (°C) | Jusqu'à cette valeur, la pièce est froide | 21 |
-| Consigne de température chaude (°C) | À partir de cette valeur, la pièce est chaude. Doit être supérieure à la consigne froide | 25 |
-| ou entité | La consigne suit la valeur d'une entité. Le champ numérique, grisé, sert de secours si l'entité est indisponible | Aucune |
-| Hystérésis – entre les consignes (°C) | Une pièce froide ne redevient confortable qu'une fois remontée de cette valeur au-dessus de la consigne froide ; même chose en descendant depuis la consigne chaude | 1 (0,1 à 5) |
-| Couleurs de la température (liste des volets) | **Selon l'action à faire** : pièce froide en rouge (à chauffer), chaude en bleu (à refroidir). **Selon la température** : froide en bleu, chaude en rouge | Selon l'action à faire |
+| Scénarios (une ligne de puces par profil) | Un clic ajoute le scénario au profil (il quitte l'autre) ou l'en retire. Sous les colonnes, une ligne liste les scénarios sans profil : pour eux, pas de consignes. Un nouveau scénario rejoint le profil A | Tous en A |
+| Consigne de température froide (°C) | Jusqu'à cette valeur : pièce trop froide | A : 21 · B : 22 |
+| Consigne de température chaude (°C) | À partir de cette valeur : pièce trop chaude. Entre les deux : pièce tempérée. Doit être supérieure à la consigne froide | A : 23 · B : 24 |
+| Hystérésis – entre les consignes (°C) | Une pièce trop froide ne redevient tempérée qu'une fois remontée de cette valeur au-dessus de la consigne froide ; même chose en descendant depuis la consigne chaude | 1 (0,1 à 5) |
+| Couleurs de la température (liste des volets) | Commun aux deux profils. **Selon l'action à faire** : pièce trop froide en rouge (à chauffer), trop chaude en bleu (à refroidir). **Selon la température** : trop froide en bleu, trop chaude en rouge | Selon l'action à faire |
+
+Une colonne sans scénario est grisée : ses valeurs sont conservées mais inactives. Les consignes et l'hystérésis de
+chaque profil existent aussi comme entités `number` (voir [Carte et entités](Carte-et-entites)). Détail dans
+[Soleil et températures](Soleil-et-temperatures#les-profils-a-et-b).
 
 ![Comment ça marche ? – hystérésis entre les consignes](images/parametres-capteurs-hysteresis.png)
 
@@ -91,24 +98,31 @@ Le bloc **Comment ça marche ?** prend en exemple une de vos règles quand l'une
 
 ## Exposition au soleil
 
-Règle la réponse de la condition « Soleil sur la façade » selon la température de la pièce. Le fonctionnement
-complet, avec un exemple, est dans [Soleil et températures](Soleil-et-temperatures).
+Règle la réponse de la condition « Soleil sur la façade » selon la température actuelle de la pièce, pour chaque
+profil. Ces réglages ne commandent aucun volet : c'est la règle qui utilise la condition qui actionne le volet. Le
+fonctionnement complet, avec un exemple, est dans [Soleil et températures](Soleil-et-temperatures).
 
 ### Soleil sur la façade – selon la température intérieure
 
+Un encadré d'aide résume le fonctionnement : les trois informations utilisées (position du soleil, température de
+la pièce, ensoleillement), les deux profils, la réponse selon l'état de la pièce, et les conseils pour les règles
+qui ferment ou qui ouvrent. Les réglages suivent dans deux colonnes, une par profil. Chaque colonne rappelle ses
+scénarios (à modifier dans l'onglet Capteurs), le capteur intérieur et les consignes du profil.
+
 ![Paramètres › Exposition au soleil › Soleil sur la façade](images/parametres-soleil-facade.png)
 
-| Réglage | Effet | Par défaut |
+| Réglage (par profil) | Effet | Par défaut |
 |---------|-------|-----------|
-| Action sur consigne de température froide : laisser le soleil chauffer | Pièce froide : la condition répond « pas de soleil », les règles de fermeture au soleil ne ferment pas | Cochée |
-| Action entre les consignes : **Dès que le soleil est sur la façade** | Pièce confortable : la condition est vraie dès que le soleil est là | |
-| Action entre les consignes : **Jamais** | Pièce confortable : « pas de soleil » ; le volet ne ferme que lorsque la pièce devient chaude | |
-| Action entre les consignes : **Seulement en cas de fort ensoleillement** | Pièce confortable : « soleil » dès que le capteur d'ensoleillement dépasse son seuil | Sélectionné |
+| Action sur consigne de température froide | Pièce trop froide. Cochée : réponse « pas de soleil ». Décochée : selon la position du soleil | Cochée |
+| Action en pièce tempérée : **Dès que le soleil est sur la façade** | Réponse « soleil » dès que le soleil est sur la façade | |
+| Action en pièce tempérée : **Jamais (attendre que la pièce devienne trop chaude)** | Réponse « pas de soleil » tant que la pièce n'est pas trop chaude | |
+| Action en pièce tempérée : **Seulement en cas de fort ensoleillement** | Réponse « soleil » si le capteur d'ensoleillement dépasse son seuil | Sélectionné |
 
-La ligne en gras du haut rappelle le capteur global et les consignes en vigueur. Chaque volet peut redéfinir ces deux
-actions dans sa fiche, section Exposition au soleil.
+Pièce trop chaude : la réponse est toujours « soleil ».
 
 ### Ensoleillement
+
+Commun aux deux profils ; utilisé seulement par l'option « Seulement en cas de fort ensoleillement ».
 
 ![Paramètres › Exposition au soleil › Ensoleillement](images/parametres-soleil-ensoleillement.png)
 
@@ -123,7 +137,7 @@ actions dans sa fiche, section Exposition au soleil.
 
 ![Paramètres › Exposition au soleil › Comment ça marche ?](images/parametres-soleil-explication.png)
 
-Les lignes correspondant à vos réglages actuels sont surlignées dans le panneau.
+Un tableau par profil ; les lignes correspondant aux réglages actuels sont surlignées dans le panneau.
 
 ---
 
@@ -187,7 +201,7 @@ Détail dans [Fenêtres : verrouillage et aération](Fenetres).
 
 | Réglage | Effet | Par défaut |
 |---------|-------|-----------|
-| Écrire dans le journal de bord | Inscrit mouvements, verrouillages, pauses, reprises et protection vent dans le journal de bord de Home Assistant, en plus du [Journal](Journal) du panneau | Cochée |
+| Écrire dans le journal de bord | Inscrit mouvements, verrouillages, pauses, reprises, protection vent et changements de scénario dans le journal de bord de Home Assistant, en plus du [Journal](Journal) du panneau | Cochée |
 | Vérifier les mises à jour | À l'ouverture du panneau, interroge une fois l'API publique de GitHub pour afficher un avis de nouvelle version. Décochée : aucune requête sortante | Cochée |
 
 ---

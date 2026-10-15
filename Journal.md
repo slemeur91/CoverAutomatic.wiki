@@ -7,8 +7,8 @@ garde la trace de chaque décision de CoverAutomatic.
 
 ## Comment ça marche
 
-- Chaque mouvement commandé, changement de statut, changement de règle et événement de vent est enregistré avec son
-  heure.
+- Chaque mouvement commandé, changement de statut, changement de règle, événement de vent et changement de scénario
+  est enregistré avec son heure.
 - Les entrées sont conservées **3 jours**, puis effacées automatiquement.
 - Le journal du panneau est indépendant du journal de bord de Home Assistant. L'option « Écrire dans le journal de
   bord » y recopie les événements principaux : voir [Paramètres › Automatisation](Parametres#journal-et-mises-à-jour).
@@ -19,8 +19,8 @@ garde la trace de chaque décision de CoverAutomatic.
 
 | Élément | Rôle |
 |---------|------|
-| Tout, Position, Statut, Règle, Vent | Filtre par type d'événement |
-| Volet | Filtre sur un volet. Les événements globaux de vent restent affichés |
+| Tout, Position, Statut, Règle, Vent, Scénario | Filtre par type d'événement |
+| Volet | Filtre sur un volet. Les événements globaux (vent, scénario) restent affichés |
 | Vider le journal | Efface les entrées, après confirmation |
 | Heure, Événement, Volet, Détails | Les entrées, la plus récente en haut |
 
@@ -42,6 +42,7 @@ Le bouton **Voir le journal de ce volet**, en bas de la fiche d'un volet, ouvre 
 | **Statut** | `Mouvement vers … % retenu : état de la fenêtre inconnu` | Un ordre de fermeture a été bloqué faute de connaître l'état de la fenêtre |
 | **Statut** | `Capteur de fenêtre … introuvable : ignoré` | Le capteur configuré n'existe plus dans Home Assistant |
 | **Vent** | `Activée (72 ≥ 70)` / `Désactivée (64 ≤ 65)` | Début et fin de la [protection vent](Protection-vent) |
+| **Scénario** | `Quotidien → Hiver` | Changement du scénario actif. Voir [Scénarios](Scenarios) |
 
 ## Quand un volet ne bouge pas
 

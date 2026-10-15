@@ -32,15 +32,17 @@ Trois points à retenir :
 
 | Élément | Rôle |
 |---------|------|
-| Filtres façade, volet, scénario | Réduisent la liste. L'ordre ne peut être modifié qu'une fois les filtres effacés |
+| Filtres scénario, façade, volet | Réduisent la liste. L'ordre ne peut être modifié qu'une fois les filtres effacés |
 | Poignée et flèches ▲▼ | Changent la priorité. Le numéro `#1` est la règle la plus forte |
 | Pastille à gauche du nom | Verte quand la règle commande au moins un volet en ce moment |
+| Pastilles grises après le nom | Scénarios de la règle (« Tous les scénarios » si elle les a tous). Un scénario barré : la règle y est désactivée depuis l'onglet Scénarios. En orange : aucun scénario |
 | Badge **Sécurité** | Voir [Règle de sécurité](Regle-de-securite) |
 | Interrupteur | Active ou désactive la règle dans tous les scénarios |
 | Dupliquer | Crée une copie juste en dessous, pratique comme point de départ |
 | Croix | Supprime la règle, après confirmation |
 
-Un clic sur une règle ouvre son éditeur sous la ligne.
+Un clic sur une règle ouvre son éditeur sous la ligne. Chaque intitulé est à gauche de son champ ; l'icône ⓘ à côté
+d'un intitulé affiche son aide sur toute la largeur, sous la ligne.
 
 ## Réglages d'une règle
 
@@ -52,7 +54,7 @@ Un clic sur une règle ouvre son éditeur sous la ligne.
 | Règle de sécurité | Voir [Règle de sécurité](Regle-de-securite) |
 | Nom | Nom affiché dans la liste, le journal et les entités |
 | Position cible | De 0 (fermé) à 100 (entièrement ouvert) |
-| Inclinaison cible | Angle des lames, de 0 à 100, pour les volets qui le permettent. Vide : les lames ne sont pas commandées |
+| Inclinaison cible | Angle des lames, de 0 à 100. Affiché seulement si un volet de la règle sait incliner ses lames (ou si une valeur est déjà saisie). Vide : les lames ne sont pas commandées |
 | Façades | La règle vise tous les volets de ces façades |
 | Volets | La règle vise ces volets en particulier. Façades et volets s'additionnent. Tout vide : tous les volets |
 
@@ -87,7 +89,7 @@ Chaque groupe a son opérateur, et un opérateur général relie les groupes ent
 | Condition | Remplie quand | Paramètres |
 |-----------|---------------|------------|
 | Température extérieure supérieure à / inférieure à | Le capteur extérieur des Paramètres dépasse le seuil, avec l'hystérésis extérieure | Température en °C |
-| Température de la pièce | La pièce du volet est dans l'état choisi | Froide, Entre les consignes ou Chaude |
+| Température de la pièce | La pièce du volet est dans l'état choisi, selon les consignes du profil du scénario actif. Jamais remplie pour un scénario sans profil | Trop froide, Tempérée (entre les consignes) ou Trop chaude |
 | Air extérieur comparé à la pièce | L'air dehors est plus frais, ou plus chaud, que la pièce d'au moins l'écart indiqué | Sens et écart minimum en °C |
 
 L'hystérésis extérieure place le seuil saisi au milieu d'une zone neutre : avec un seuil de 28 °C et une hystérésis
@@ -99,7 +101,7 @@ de 0,5 °C, « supérieure à » devient vraie au-dessus de 28,5 °C et ne redev
 |-----------|---------------|------------|
 | Pièce occupée | Le capteur d'occupation du volet est dans un des états « pièce occupée » | Aucun ; le capteur se choisit dans la fiche du volet, section Pièce |
 
-![Section Pièce de la fiche d'un volet : consignes et occupation](images/volet-piece.png)
+![Section Pièce de la fiche d'un volet : consignes des profils A et B, et occupation](images/volet-piece.png)
 
 | Réglage de la fiche | Effet |
 |---------------------|-------|

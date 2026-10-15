@@ -61,12 +61,14 @@ l'autre.
 |-------|----------|
 | Le soleil n'est pas dans le secteur de la façade | Comparez l'azimut de l'en-tête aux azimuts de la façade ; vérifiez l'élévation minimale |
 | Le volet n'a pas de façade | Fiche du volet, section Général |
-| La pièce est froide et « laisser le soleil chauffer » est cochée | Comportement voulu ; décochez la case pour fermer quand même |
-| La pièce est entre les consignes et le choix est « Jamais » | Choisissez « Dès que le soleil est sur la façade » |
+| La pièce est trop froide et la case « Action sur consigne de température froide » est cochée | Comportement voulu ; décochez la case pour fermer quand même |
+| La pièce est tempérée et le choix est « Jamais » | Choisissez « Dès que le soleil est sur la façade » |
+| Le scénario actif n'est sur aucun profil | Normal : seule la position du soleil compte. Ajoutez le scénario à un profil dans Paramètres › Capteurs |
+| La règle **ouvre** au soleil et la case froide est cochée | La case fait répondre « pas de soleil » en pièce trop froide : décochez-la pour le profil de ce scénario |
 | Le choix est « Seulement en cas de fort ensoleillement » sans capteur, ou avec un seuil à 0 | Paramètres › Exposition au soleil › Ensoleillement |
 | Le capteur de température intérieure est indisponible depuis plus de 15 minutes | Vérifiez le capteur |
 
-Le tableau **Comment ça marche ?** des Paramètres surligne la ligne qui s'applique. Détail :
+Le tableau **Comment ça marche ?** de chaque profil surligne la ligne qui s'applique. Détail :
 [Soleil et températures](Soleil-et-temperatures).
 
 ## Un volet reste verrouillé ou en aération
