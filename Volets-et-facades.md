@@ -67,8 +67,10 @@ En bas de la fiche, **Voir le journal de ce volet** ouvre le [Journal](Journal) 
 
 ![Liste des façades](images/facades-liste.png)
 
-Chaque carte rappelle l'orientation, les azimuts, l'élévation minimale et les volets rattachés. Le soleil à côté du
-nom indique que la façade est ensoleillée en ce moment.
+Chaque carte rappelle l'orientation, les azimuts, l'élévation minimale et les volets rattachés. À côté de chaque
+azimut figure l'heure du jour à laquelle le soleil arrive sur la façade (azimut début) et la quitte (azimut fin),
+calculée sur la vraie course du soleil chez vous ; « pas de soleil aujourd'hui » s'affiche quand il ne l'atteint pas.
+Le soleil à côté du nom indique que la façade est ensoleillée en ce moment.
 
 ![Une façade](images/facade-carte.png)
 
