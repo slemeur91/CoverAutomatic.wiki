@@ -11,7 +11,7 @@ pause** et vous laisse tranquille un moment, au lieu de le remettre en place une
 
 CoverAutomatic retient la position qu'il a demandée à chaque volet. Si le volet se retrouve ailleurs, de plus de 2 %
 en position ou en inclinaison, sans que CoverAutomatic l'ait commandé, c'est une commande manuelle : interrupteur
-mural, télécommande, autre automatisation, interface de Home Assistant.
+mural, télécommande, autre automatisation, interface de Home Assistant, boutons ↑ ■ ↓ du panneau ou de la carte.
 
 Pour ne pas confondre avec son propre mouvement, il attend la fin de la course avant de juger :
 

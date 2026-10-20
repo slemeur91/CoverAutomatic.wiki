@@ -18,7 +18,7 @@ un côté de la maison d'un coup.
 
 ## L'onglet Volets
 
-![Liste des volets : façade, statut, température, position, règle active, dernier changement](images/volets-liste.png)
+![Liste des volets : façade, statut, température, position, commandes, règle active, dernier changement](images/volets-liste.png)
 
 | Colonne | Contenu |
 |---------|---------|
@@ -26,8 +26,9 @@ un côté de la maison d'un coup.
 | Statut | Auto, En pause, Manuel, Verrouillé, Aération ou Protection vent |
 | Temp. | Température de la pièce, colorée selon les consignes |
 | Position | Position actuelle dans l'échelle des règles, et la cible si elle diffère |
+| Commandes | Boutons ↑ ■ ↓ : ouvrir, arrêter, fermer le volet. Mêmes règles que sur la [carte](Carte-et-entites#boutons-de-commande) ; ils mettent le volet en pause |
 | Règle | Règle qui commande le volet ; un clic l'ouvre dans l'onglet Règles |
-| Dernier changement | Ancienneté du dernier mouvement |
+| Changé il y a | Temps écoulé depuis le dernier mouvement |
 
 **Ajouter des volets** ouvre la liste des entités `cover` de Home Assistant. Un clic sur une ligne ouvre la fiche du
 volet. Un volet en pause affiche un bouton **Reprendre**.

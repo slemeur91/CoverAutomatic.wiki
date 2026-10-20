@@ -23,8 +23,9 @@ un éditeur visuel.
 | Zone | Contenu |
 |------|---------|
 | Partie globale | Scénario actif (liste déroulante), interrupteur général, vent, nombre de volets en pause, en manuel, verrouillés, bouton **Tout reprendre** |
-| Une ligne par volet | Nom, règle active, température de la pièce, position, statut, interrupteur d'automatisation du volet |
-| Bouton de reprise | Affiché sur un volet en pause ; termine sa pause |
+| Une ligne par volet | Nom, règle active, température de la pièce, position, statut, boutons de commande, interrupteur d'automatisation du volet |
+| Bouton de reprise | Affiché à côté du temps de pause restant d'un volet en pause ; termine sa pause |
+| Boutons ↑ ■ ↓ | Ouvrir, arrêter, fermer le volet (voir ci-dessous) |
 | Icône bouclier | La règle qui commande le volet est une [règle de sécurité](Regle-de-securite) |
 
 ### Options de la carte
@@ -37,6 +38,16 @@ un éditeur visuel.
 | `show_rule` | Afficher la règle active | Nom de la règle sous le nom du volet | `true` |
 | `show_temp` | Afficher la température de la pièce | Avec les couleurs choisies dans les Paramètres | `true` |
 | `show_auto` | Afficher l'interrupteur d'automatisation et le bouton de reprise | | `true` |
+| `show_commands` | Afficher les boutons Ouvrir / Arrêter / Fermer | | `true` |
+
+### Boutons de commande
+
+- Ils commandent l'entité `cover` elle-même (ouvrir, arrêter, fermer), comme la tuile de Home Assistant. Pour un
+  volet inversé, ↑ ouvre l'appareil, même si la position affichée par CoverAutomatic va vers 0 %.
+- ↑ est grisé quand le volet est déjà ouvert ou en train de s'ouvrir, ↓ quand il est déjà fermé ou en train de se
+  fermer. Tous sont grisés si le volet est indisponible. Seules les commandes que le volet sait exécuter sont affichées.
+- Comme toute commande manuelle, ils mettent le volet en pause. Voir
+  [Pause et commande manuelle](Pause-et-commande-manuelle).
 
 ```yaml
 type: custom:cover-automatic-card
