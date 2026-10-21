@@ -37,11 +37,35 @@ Indique comment la maison est tournée par rapport au nord, pour préremplir cor
 |---------|-------|-----------|
 | Rotation de la maison (degrés) | Décalage par rapport au nord géographique, de −180 à 180, positif dans le sens horaire. Une maison dont la façade « sud » regarde en réalité le sud-ouest a une rotation de 45 | 0 |
 | Boutons −45°, −5°, +5°, +45°, Réinitialiser | Ajustent la rotation sans saisie | |
-| Boussole | Faites glisser la maison pour la tourner ; maintenez Maj pour avancer par pas de 45°. Le sud est en haut | |
+| Boussole | Faites glisser la maison pour la tourner ; maintenez Maj pour avancer par pas de 45°. Le nord est en haut | |
 | Mettre à jour les azimuts des façades existantes | Cochée : changer la rotation décale d'autant les azimuts des façades déjà créées. Décochée : ils ne changent pas. Dans les deux cas, une nouvelle façade tient compte de la rotation | Cochée |
 
-La boussole affiche aussi la position actuelle du soleil et son élévation, le secteur que le soleil balaie à votre
-latitude, et les quatre côtés de la maison avec leurs azimuts en légende.
+### La boussole
+
+Le ciel vu d'en haut, nord en haut : l'horizon est sur le cercle extérieur, le zénith au centre, et les cercles
+intérieurs marquent 30° et 60° d'élévation.
+
+| Élément | Signification |
+|---------|---------------|
+| Maison | Au centre, tournée de sa rotation. Le trait épais marque sa façade avant, vers le sud quand la rotation vaut 0 |
+| Courbe dorée | Course du soleil aujourd'hui, avec les heures |
+| Soleil | Position actuelle (entité `sun.sun` de Home Assistant) |
+| Lune | Position actuelle et phase ; en transparence sur le bord quand elle est sous l'horizon |
+| Arc doré | Secteur que le soleil balaie dans l'année à votre latitude |
+| Arcs Nord, Est, Sud, Ouest | Un anneau par côté de la maison, centré sur la direction qu'il regarde (pastille N, E, S, O) et couvrant les 180° d'où le soleil peut l'éclairer. La partie que le soleil n'atteint jamais est estompée |
+
+À côté de la boussole : azimut et élévation du soleil, heures de lever et de coucher, phase et position de la lune.
+Sous la boussole : les plages d'azimut de l'ensoleillement et de chaque côté de la maison.
+
+### Ensoleillement des façades aujourd'hui
+
+Sous la section, la courbe d'élévation du soleil sur la journée, avec l'heure actuelle et la position du soleil.
+La partie sous l'horizon est resserrée sous 0°. En dessous, une bande par façade montre quand le soleil l'éclaire,
+avec les horaires à droite. Le calcul est celui de la condition « Soleil sur la façade » : azimut entre le début et
+la fin de la façade, élévation au moins égale à son élévation minimale et au-dessus de l'horizon.
+
+La course du soleil, la lune et les bandes sont calculées par le panneau à partir de la position de la maison dans
+Home Assistant (Paramètres › Système › Général), à l'heure de Home Assistant.
 
 **Exemple.** Votre baie vitrée « sud » pointe à 215° sur une application boussole. Rotation = 215 − 180 = `35`. Les
 façades Sud créées ensuite seront proposées autour de 215° au lieu de 180°.
