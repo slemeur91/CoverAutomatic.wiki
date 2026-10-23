@@ -9,15 +9,26 @@ pause** et vous laisse tranquille un moment, au lieu de le remettre en place une
 
 ### Détection d'une commande manuelle
 
-CoverAutomatic retient la position qu'il a demandée à chaque volet. Si le volet se retrouve ailleurs, de plus de 2 %
+CoverAutomatic retient la position qu'il a demandée à chaque volet. Si le volet se retrouve ailleurs, de 2 % ou plus
 en position ou en inclinaison, sans que CoverAutomatic l'ait commandé, c'est une commande manuelle : interrupteur
 mural, télécommande, autre automatisation, interface de Home Assistant, boutons ↑ ■ ↓ du panneau ou de la carte.
+
+Un volet qui passe de fermé à ouvert, ou d'ouvert à fermé, sans commande de CoverAutomatic est aussi une commande
+manuelle, quelle que soit la première position annoncée. C'est utile avec les passerelles qui annoncent d'abord une
+position très faible pendant que le volet s'ouvre (passerelle Velux KLF 200, par exemple).
 
 Pour ne pas confondre avec son propre mouvement, il attend la fin de la course avant de juger :
 
 - le volet n'est pas examiné tant qu'il annonce `opening` ou `closing` ;
-- après chacune de ses commandes, il patiente la **durée de course du volet + 5 s**, et au moins **30 s** ;
+- après chacune de ses commandes, il patiente la **durée de course du volet + 5 s**, et au moins **30 s**. Chaque
+  position annoncée plus proche de la cible relance cette attente : un volet plus lent que d'habitude (commandes mises
+  en file par une passerelle) n'est pas pris pour une commande manuelle ;
 - si le volet n'a pas réagi du tout, la commande est considérée comme perdue et renvoyée, deux fois au plus.
+
+Il ne renvoie jamais non plus d'ordre à un volet qui vient de bouger sans lui : tant que sa position a changé depuis
+moins que sa durée d'attente sans revenir là où CoverAutomatic l'a laissé, il attend. Les positions suivantes
+montrent soit une commande manuelle (le volet passe en pause), soit l'arrivée d'un mouvement lent. Les règles de
+sécurité n'attendent pas.
 
 ### Pendant la pause
 

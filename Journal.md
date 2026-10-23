@@ -32,7 +32,7 @@ Le bouton **Voir le journal de ce volet**, en bas de la fiche d'un volet, ouvre 
 |------|------------------|---------------|
 | **Règle** | `Fermer tout → 0 %` | Une nouvelle règle commande le volet, avec sa position cible |
 | **Position** | `0 % → 100 %` | CoverAutomatic a envoyé un ordre de mouvement |
-| **Statut** | `Auto → En pause` | Commande manuelle détectée |
+| **Statut** | `Auto → En pause : attendu 100 %, lu 0 % ; première position annoncée 100 % 2 s après le dernier ordre` | Commande manuelle détectée. Le détail donne la position attendue, la position lue, et la première position annoncée par le volet après le dernier ordre de CoverAutomatic, avec son délai (positions telles que le volet les rapporte). Une position annoncée quelques secondes seulement après l'ordre, alors que le volet met bien plus longtemps à bouger, signale une passerelle qui annonce la cible avant le mouvement |
 | **Statut** | `En pause → Auto` | Fin de la pause |
 | **Statut** | `Auto → Verrouillé` | Fenêtre ouverte |
 | **Statut** | `Verrouillé → Déverrouillé` | Fenêtre refermée, le volet retourne à sa règle |
