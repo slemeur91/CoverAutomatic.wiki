@@ -41,6 +41,10 @@ Un capteur `unavailable` ou `unknown` n'est pas considéré comme fermé :
 - un mouvement qui fermerait davantage le volet est **retenu** tant que l'état de la fenêtre est inconnu ;
 - un capteur supprimé de Home Assistant est ignoré, après le délai de démarrage.
 
+Au retour du capteur, son état est comparé au dernier état connu avant la coupure. S'il est identique
+(reconnexion Zigbee par exemple), rien ne se passe et une pause en cours continue. Si la fenêtre a été ouverte ou
+fermée pendant la coupure, le changement est pris en compte tout de suite.
+
 Chaque cas est écrit dans le [Journal](Journal).
 
 ## Réglages
