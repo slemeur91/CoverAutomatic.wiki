@@ -41,6 +41,8 @@ Le bouton **Voir le journal de ce volet**, en bas de la fiche d'un volet, ouvre 
 | **Statut** | `Verrouillé conservé : capteur … indisponible` | Le capteur de fenêtre ne répond plus, le statut est gardé par précaution |
 | **Statut** | `Mouvement vers … % retenu : état de la fenêtre inconnu` | Un ordre de fermeture a été bloqué faute de connaître l'état de la fenêtre |
 | **Statut** | `Capteur de fenêtre … introuvable : ignoré` | Le capteur configuré n'existe plus dans Home Assistant |
+| **Statut** | `Aucun mouvement après la commande : rechargement de l'intégration … demandé` | Le volet n'a pas réagi à une commande, son intégration va être rechargée (option de la fiche du volet, voir [Pause et commande manuelle](Pause-et-commande-manuelle)) |
+| **Statut** | `Intégration … rechargée (2 volets : commandes renvoyées) — demandé par …` | Rechargement effectué, les volets de l'intégration reçoivent de nouveau leur position. En cas d'échec : `Échec du rechargement de l'intégration …` |
 | **Vent** | `Activée (72 ≥ 70)` / `Désactivée (64 ≤ 65)` | Début et fin de la [protection vent](Protection-vent) |
 | **Scénario** | `Quotidien → Hiver` | Changement du scénario actif. Voir [Scénarios](Scenarios) |
 

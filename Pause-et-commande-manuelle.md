@@ -25,6 +25,28 @@ Pour ne pas confondre avec son propre mouvement, il attend la fin de la course a
   en file par une passerelle) n'est pas pris pour une commande manuelle ;
 - si le volet n'a pas réagi du tout, la commande est considérée comme perdue et renvoyée, deux fois au plus.
 
+### Volet qui ne réagit plus : rechargement de l'intégration
+
+Certaines intégrations cessent d'exécuter les commandes sans signaler d'erreur : le volet ne bouge plus et son état
+ne change pas, jusqu'à ce que l'intégration soit rechargée. Pour ces volets, activez **Recharger l'intégration si le
+volet ne réagit pas** dans la section Automatisation de la fiche.
+
+Dès la première commande sans aucune réaction, au lieu de la renvoyer, CoverAutomatic :
+
+1. attend 20 s, pour regrouper les autres volets de la même intégration qui ne réagissent pas non plus ;
+2. recharge l'intégration **une seule fois** pour tous ces volets ;
+3. attend que les volets de cette intégration soient de nouveau disponibles (60 s au plus), relit leur position, puis
+   renvoie à chacun la position de sa règle, sans attendre l'écart minimum entre deux mouvements.
+
+Pendant l'attente et le rechargement, ces volets ne reçoivent aucune commande et ne peuvent pas passer en pause : leur
+position n'a pas bougé et les passages par « indisponible » ne comptent pas. Un volet que quelqu'un bouge pendant
+l'attente sort de la demande et suit la détection manuelle habituelle. Si tous les volets concernés ont bougé, le
+rechargement n'a pas lieu.
+
+Une même intégration est rechargée au plus une fois toutes les 30 minutes. Au-delà, ou si l'intégration ne peut pas
+être rechargée (configurée en YAML par exemple), la commande est simplement renvoyée. Chaque demande et chaque
+rechargement sont écrits dans le [Journal](Journal).
+
 Il ne renvoie jamais non plus d'ordre à un volet qui vient de bouger sans lui : tant que sa position a changé depuis
 moins que sa durée d'attente sans revenir là où CoverAutomatic l'a laissé, il attend. Les positions suivantes
 montrent soit une commande manuelle (le volet passe en pause), soit l'arrivée d'un mouvement lent. Les règles de
