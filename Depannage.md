@@ -25,6 +25,13 @@ ensoleillement, scénario actif et interrupteur général.
 C'est voulu. Pendant **120 secondes** après le démarrage de Home Assistant, aucun ordre n'est envoyé et aucune
 commande manuelle n'est détectée : les capteurs et les passerelles radio n'ont pas encore tous répondu.
 
+## Un volet a bougé pendant un redémarrage
+
+Depuis la 2.1.11, dès que Home Assistant commence à s'arrêter, CoverAutomatic ne réagit plus à aucun changement d'état
+et n'envoie plus aucun ordre : pendant l'arrêt, les intégrations se déconnectent et annoncent de faux états (un lecteur
+multimédia « off » alors qu'il est en lecture), qui faisaient changer de règle. Le [Journal](Journal) l'indique par
+l'entrée « Arrêt de Home Assistant ». Au redémarrage, les règles s'appliquent après le délai de démarrage.
+
 ## Un volet passe soudain en pause
 
 Le volet a été déplacé par autre chose que CoverAutomatic : interrupteur, télécommande, autre automatisation,

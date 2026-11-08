@@ -4,7 +4,7 @@ CoverAutomatic pilote vos volets, stores et fenêtres de toit dans Home Assistan
 écrivez dans un panneau dédié : soleil sur la façade, température, heure, météo, présence, ou n'importe quelle entité.
 Des protections passent avant les règles : fenêtre ouverte, aération, vent, commande manuelle.
 
-Cette documentation décrit la version **2.1.10**.
+Cette documentation décrit la version **2.1.11**.
 
 > **Installation** : elle n'est pas reprise ici. Suivez le
 > [README du dépôt](https://github.com/slemeur91/CoverAutomatic#installation), puis revenez à cette page.
@@ -53,4 +53,4 @@ chaque volet dans cet ordre. Le premier cas qui s'applique l'emporte.
 | 6 | **Manuel** | Automatisation du volet coupée : seules les règles de sécurité agissent |
 
 Dans les 120 secondes qui suivent le démarrage de Home Assistant, aucun volet n'est commandé : les capteurs n'ont pas
-encore tous remonté leurs valeurs.
+encore tous remonté leurs valeurs. De même, dès que Home Assistant commence à s'arrêter, plus aucun volet n'est commandé.
