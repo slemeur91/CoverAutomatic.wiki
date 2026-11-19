@@ -27,8 +27,13 @@ un côté de la maison d'un coup.
 | Temp. | Température de la pièce, colorée selon les consignes |
 | Position | Position actuelle dans l'échelle des règles, et la cible si elle diffère |
 | Commandes | Boutons ↑ ■ ↓ : ouvrir, arrêter, fermer le volet. Mêmes règles que sur la [carte](Carte-et-entites#boutons-de-commande) ; ils mettent le volet en pause |
-| Règle | Règle qui commande le volet ; un clic l'ouvre dans l'onglet Règles |
+| Règle | Règle qui commande le volet ; un clic l'ouvre dans l'onglet Règles. Pour un volet en manuel, en pause, verrouillé ou en protection vent : la règle qu'il suivrait de retour en Auto, en gris avec une icône pause et sa position cible à droite (voir ci-dessous) |
 | Changé il y a | Temps écoulé depuis le dernier mouvement |
+
+**Règle en attente.** Un volet que l'automatisation ne commande pas affiche en gris, précédée d'une icône ⏸, la règle
+qu'il suivrait s'il repassait en Auto, avec la position qu'elle demanderait dans une petite étiquette en pointillé.
+Elle ne s'applique pas : aucun ordre n'est envoyé. Le survol donne le détail, par exemple « Ne s'applique pas
+(statut : Manuel). En Auto : Fermer la Nuit → 0 % ». Un nom trop long est raccourci pour rester sur une ligne.
 
 **Ajouter des volets** ouvre la liste des entités `cover` de Home Assistant. Un clic sur une ligne ouvre la fiche du
 volet. Un volet en pause affiche un bouton **Reprendre**.
@@ -59,7 +64,7 @@ Ces sections sont décrites dans la page de la fonction concernée :
 |---------|------|
 | Fenêtre | [Fenêtres : verrouillage et aération](Fenetres) |
 | Pièce | [Soleil et températures](Soleil-et-temperatures#réglages-par-volet) pour le capteur et les consignes des profils A et B ; [Règles et conditions](Regles-et-conditions#présence) pour l'occupation |
-| Automatisation | [Pause et commande manuelle](Pause-et-commande-manuelle) |
+| Automatisation | [Pause et commande manuelle](Pause-et-commande-manuelle) ; option **Protection contre le vent** : voir [Protection vent](Protection-vent#volets-protégés) |
 
 En bas de la fiche, **Voir le journal de ce volet** ouvre le [Journal](Journal) filtré sur ce volet, et
 **Retirer le volet** l'enlève de CoverAutomatic sans toucher à l'entité `cover`.

@@ -66,7 +66,7 @@ show_header: false
 |--------|--------|
 | `switch` Automatisation | Active ou coupe l'automatisation du volet. Coupée, le statut devient Manuel |
 | `sensor` Statut | Automatique, En pause, Manuel, Verrouillé, Aération ou Protection vent |
-| `sensor` Règle active | Nom de la règle qui commande le volet |
+| `sensor` Règle active | Nom de la règle qui commande le volet. Attributs `pending_rule` et `pending_target_position` : règle et position qu'il suivrait de retour en Auto, quand il est en manuel, en pause, verrouillé ou en protection vent |
 | `sensor` Position cible | Position demandée par la règle active, en % |
 | `sensor` Position (échelle des règles) | Position actuelle avec 0 = fermé, y compris pour un volet inversé |
 | `sensor` Mode confort | Trop froide, Tempérée ou Trop chaude, selon la température de la pièce et les consignes du profil actif ; inconnu pour un scénario sans profil |

@@ -15,8 +15,9 @@ Pour chaque volet au statut Auto ou Aération, le moteur parcourt les règles et
 3. appartiennent au **scénario actif** et n'y sont pas désactivées ;
 4. ont leurs **conditions remplies**.
 
-Parmi celles qui restent, **la plus haute dans la liste gagne**. Le volet prend sa position cible. Si aucune règle
-n'est remplie, le volet ne reçoit aucun ordre et reste où il est.
+Parmi celles qui restent, **la plus haute dans la liste gagne**. Le volet prend sa position cible, sauf si la règle
+est en **Ne rien faire** : le volet reste alors où il est et les règles placées en dessous sont ignorées. Si aucune
+règle n'est remplie, le volet ne reçoit aucun ordre et reste où il est.
 
 Trois points à retenir :
 
@@ -37,6 +38,7 @@ Trois points à retenir :
 | Pastille à gauche du nom | Verte quand la règle commande au moins un volet en ce moment |
 | Pastilles grises après le nom | Scénarios de la règle (« Tous les scénarios » si elle les a tous). Un scénario barré : la règle y est désactivée depuis l'onglet Scénarios. En orange : aucun scénario |
 | Badge **Sécurité** | Voir [Règle de sécurité](Regle-de-securite) |
+| Position cible, ou ✋ Ne rien faire | Ce que fait la règle quand elle gagne |
 | Interrupteur | Active ou désactive la règle dans tous les scénarios |
 | Dupliquer | Crée une copie juste en dessous, pratique comme point de départ |
 | Croix | Supprime la règle, après confirmation |
@@ -53,10 +55,17 @@ d'un intitulé affiche son aide sur toute la largeur, sous la ligne.
 | Scénarios | Scénarios dans lesquels la règle existe. Tous sont cochés par défaut. Voir [Scénarios](Scenarios) |
 | Règle de sécurité | Voir [Règle de sécurité](Regle-de-securite) |
 | Nom | Nom affiché dans la liste, le journal et les entités |
-| Position cible | De 0 (fermé) à 100 (entièrement ouvert) |
-| Inclinaison cible | Angle des lames, de 0 à 100. Affiché seulement si un volet de la règle sait incliner ses lames (ou si une valeur est déjà saisie). Vide : les lames ne sont pas commandées |
+| Action › Position cible | De 0 (fermé) à 100 (entièrement ouvert) |
+| Action › Inclinaison | Angle des lames, de 0 à 100. Affiché seulement si un volet de la règle sait incliner ses lames (ou si une valeur est déjà saisie). Vide : les lames ne sont pas commandées |
+| Action › Ne rien faire | Cochée : quand la règle gagne, le volet n'est pas commandé et les règles de priorité inférieure, ombrage compris, sont ignorées. Les champs position et inclinaison sont vidés et grisés ; décochée, les valeurs d'avant reviennent. Une règle « Ne rien faire » ne peut pas être une règle de sécurité |
 | Façades | La règle vise tous les volets de ces façades |
 | Volets | La règle vise ces volets en particulier. Façades et volets s'additionnent. Tout vide : tous les volets |
+
+### Ne rien faire : exemple
+
+« Pas d'ombrage quand on reçoit » : condition « Terrasse occupée est Activé », volets de la pergola, **Ne rien faire**,
+placée au-dessus des règles d'ombrage. Tant que la terrasse est occupée, les stores restent où vous les avez mis ;
+ensuite, l'ombrage reprend.
 
 ## Les conditions
 
