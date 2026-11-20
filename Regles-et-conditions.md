@@ -57,15 +57,15 @@ d'un intitulé affiche son aide sur toute la largeur, sous la ligne.
 | Nom | Nom affiché dans la liste, le journal et les entités |
 | Action › Position cible | De 0 (fermé) à 100 (entièrement ouvert) |
 | Action › Inclinaison | Angle des lames, de 0 à 100. Affiché seulement si un volet de la règle sait incliner ses lames (ou si une valeur est déjà saisie). Vide : les lames ne sont pas commandées |
-| Action › Ne rien faire | Cochée : quand la règle gagne, le volet n'est pas commandé et les règles de priorité inférieure, ombrage compris, sont ignorées. Les champs position et inclinaison sont vidés et grisés ; décochée, les valeurs d'avant reviennent. Une règle « Ne rien faire » ne peut pas être une règle de sécurité |
+| Action › Ne rien faire | Cochée : quand la règle gagne, le volet n'est pas commandé et les règles de priorité inférieure, ombrage compris, sont ignorées. Un mouvement manuel ne met pas le volet en pause (il n'y a pas de position à protéger) : la règle suivante reprend la main dès que celle-ci n'est plus remplie. Les champs position et inclinaison sont vidés et grisés ; décochée, les valeurs d'avant reviennent. Une règle « Ne rien faire » ne peut pas être une règle de sécurité |
 | Façades | La règle vise tous les volets de ces façades |
 | Volets | La règle vise ces volets en particulier. Façades et volets s'additionnent. Tout vide : tous les volets |
 
 ### Ne rien faire : exemple
 
 « Pas d'ombrage quand on reçoit » : condition « Terrasse occupée est Activé », volets de la pergola, **Ne rien faire**,
-placée au-dessus des règles d'ombrage. Tant que la terrasse est occupée, les stores restent où vous les avez mis ;
-ensuite, l'ombrage reprend.
+placée au-dessus des règles d'ombrage. Tant que la terrasse est occupée, les stores restent où vous les avez mis, et
+vous pouvez les régler à la main sans les mettre en pause ; dès que la terrasse se libère, l'ombrage reprend.
 
 ## Les conditions
 

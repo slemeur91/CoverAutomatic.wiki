@@ -25,6 +25,10 @@ Pour ne pas confondre avec son propre mouvement, il attend la fin de la course a
   en file par une passerelle) n'est pas pris pour une commande manuelle ;
 - si le volet n'a pas réagi du tout, la commande est considérée comme perdue et renvoyée, deux fois au plus.
 
+Pas de pause quand une règle **Ne rien faire** commande le volet : elle n'a pas de position à protéger. La nouvelle
+position est simplement retenue, et la règle suivante reprend la main dès que la règle « Ne rien faire » n'est plus
+remplie. Voir [Règles et conditions](Regles-et-conditions).
+
 ### Volet qui ne réagit plus : rechargement de l'intégration
 
 Certaines intégrations cessent d'exécuter les commandes sans signaler d'erreur : le volet ne bouge plus et son état
