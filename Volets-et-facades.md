@@ -47,6 +47,18 @@ La fiche s'ouvre à droite, en sections repliables. Un champ laissé vide repren
 
 ![Fiche d'un volet, sections repliées avec leur résumé](images/volet-fiche.png)
 
+### Nom du volet
+
+Le crayon à côté du nom, en haut de la fiche, permet de le renommer : **Entrée** valide, **Échap** annule.
+
+- Le nom sert partout : onglet Volets, [carte](Carte-et-entites), journal et appareil « CoverAutomatic *nom* » de
+  Home Assistant. Les identifiants des entités (`sensor.…`, `switch.…`) ne changent pas : vos automatisations et
+  tableaux de bord continuent de fonctionner.
+- Un nom vide, ou le lien **Revenir au nom Home Assistant**, rend au volet le nom de son entité `cover`. Ce nom est
+  alors suivi : si vous renommez l'entité dans Home Assistant, CoverAutomatic suit.
+- Un nom déjà pris par un autre volet est accepté, avec un avertissement.
+- Si vous avez renommé vous-même l'appareil dans Home Assistant, c'est votre nom d'appareil qui reste affiché.
+
 ### Général
 
 ![Section Général](images/volet-general.png)

@@ -4,7 +4,7 @@ CoverAutomatic pilote vos volets, stores et fenêtres de toit dans Home Assistan
 écrivez dans un panneau dédié : soleil sur la façade, température, heure, météo, présence, ou n'importe quelle entité.
 Des protections passent avant les règles : fenêtre ouverte, aération, vent, commande manuelle.
 
-Cette documentation décrit la version **2.3.0**.
+Cette documentation décrit la version **2.4.0**.
 
 > **Installation** : elle n'est pas reprise ici. Suivez le
 > [README du dépôt](https://github.com/slemeur91/CoverAutomatic#installation), puis revenez à cette page.

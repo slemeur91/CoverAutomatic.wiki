@@ -23,7 +23,7 @@ un éditeur visuel.
 | Zone | Contenu |
 |------|---------|
 | Partie globale | Scénario actif (liste déroulante), interrupteur général, vent, nombre de volets en pause, en manuel, verrouillés, bouton **Tout reprendre** |
-| Une ligne par volet | Nom, règle active, température de la pièce, position, statut, boutons de commande, interrupteur d'automatisation du volet |
+| Une ligne par volet | Nom (celui choisi dans la [fiche du volet](Volets-et-facades#nom-du-volet)), règle active, température de la pièce, position, statut, boutons de commande, interrupteur d'automatisation du volet |
 | Bouton de reprise | Affiché à côté du temps de pause restant d'un volet en pause ; termine sa pause |
 | Boutons ↑ ■ ↓ | Ouvrir, arrêter, fermer le volet (voir ci-dessous) |
 | Icône bouclier | La règle qui commande le volet est une [règle de sécurité](Regle-de-securite) |
