@@ -23,7 +23,7 @@ un côté de la maison d'un coup.
 | Colonne | Contenu |
 |---------|---------|
 | Façade | Façade du volet ; un soleil indique qu'elle est ensoleillée en ce moment |
-| Statut | Auto, En pause, Manuel, Verrouillé, Aération ou Protection vent |
+| Statut | Auto, En pause, Manuel, Verrouillé, Aération ou Protection vent ; **Sécurité** avec un bouton **Réarmer** pour un volet bloqué par une [règle à réarmement manuel](Regle-de-securite#réarmement-manuel) |
 | Temp. | Température de la pièce, colorée selon les consignes |
 | Position | Position actuelle dans l'échelle des règles, et la cible si elle diffère |
 | Commandes | Boutons ↑ ■ ↓ : ouvrir, arrêter, fermer le volet. Mêmes règles que sur la [carte](Carte-et-entites#boutons-de-commande) ; ils mettent le volet en pause |
@@ -34,6 +34,8 @@ un côté de la maison d'un coup.
 qu'il suivrait s'il repassait en Auto, avec la position qu'elle demanderait dans une petite étiquette en pointillé.
 Elle ne s'applique pas : aucun ordre n'est envoyé. Le survol donne le détail, par exemple « Ne s'applique pas
 (statut : Manuel). En Auto : Fermer la Nuit → 0 % ». Un nom trop long est raccourci pour rester sur une ligne.
+
+**Tout réarmer (n)**, à droite de « Ajouter des volets », n'apparaît que si des volets attendent un réarmement.
 
 **Ajouter des volets** ouvre la liste des entités `cover` de Home Assistant. Un clic sur une ligne ouvre la fiche du
 volet. Un volet en pause affiche un bouton **Reprendre**.

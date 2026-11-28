@@ -27,6 +27,7 @@ un éditeur visuel.
 | Bouton de reprise | Affiché à côté du temps de pause restant d'un volet en pause ; termine sa pause |
 | Boutons ↑ ■ ↓ | Ouvrir, arrêter, fermer le volet (voir ci-dessous) |
 | Icône bouclier | La règle qui commande le volet est une [règle de sécurité](Regle-de-securite) |
+| Réarmement | Statut **Sécurité** avec un bouton **Réarmer** sur chaque volet bloqué par une règle à [réarmement manuel](Regle-de-securite#réarmement-manuel) ; pastille « n à réarmer » et bouton **Tout réarmer** dans la partie globale |
 
 ### Options de la carte
 
@@ -65,7 +66,7 @@ show_header: false
 | Entité | Valeur |
 |--------|--------|
 | `switch` Automatisation | Active ou coupe l'automatisation du volet. Coupée, le statut devient Manuel |
-| `sensor` Statut | Automatique, En pause, Manuel, Verrouillé, Aération ou Protection vent |
+| `sensor` Statut | Automatique, En pause, Manuel, Verrouillé, Aération, Protection vent ou Sécurité (bloqué jusqu'au réarmement ; attributs `safety_latched`, `rearm_blocked`) |
 | `sensor` Règle active | Nom de la règle qui commande le volet. Attributs `pending_rule` et `pending_target_position` : règle et position qu'il suivrait de retour en Auto, quand il est en manuel, en pause, verrouillé ou en protection vent |
 | `sensor` Position cible | Position demandée par la règle active, en % |
 | `sensor` Position (échelle des règles) | Position actuelle avec 0 = fermé, y compris pour un volet inversé |
@@ -97,6 +98,8 @@ la façade. Elles sont vides les jours où le soleil n'atteint pas la façade.
 | `number` Consigne chaude A / B | Consigne chaude de chaque profil |
 | `number` Hystérésis des consignes A / B | Hystérésis de chaque profil (0,1 à 5 °C) |
 | `binary_sensor` Protection vent | Activé pendant la protection ; vitesse, seuil et hystérésis en attributs |
+| `binary_sensor` Sécurité à réarmer | Activé tant qu'un volet attend un [réarmement](Regle-de-securite#réarmement-manuel) ; nombre et noms des volets en attributs |
+| `button` Tout réarmer | Réarme tous les volets bloqués (refusé pour ceux dont la règle est encore remplie) |
 | `sensor` Volets en pause | Nombre de volets en pause, leurs noms en attribut |
 | `sensor` Volets en manuel | Nombre de volets dont l'automatisation est coupée |
 | `sensor` Volets verrouillés | Nombre de volets verrouillés par une fenêtre ouverte |
@@ -107,6 +110,7 @@ la façade. Elles sont vides les jours où le soleil n'atteint pas la façade.
 |---------|-------|------|
 | `cover_automatic.pause` / `resume` | Met en pause ou reprend un volet | [Pause et commande manuelle](Pause-et-commande-manuelle) |
 | `cover_automatic.pause_all` / `resume_all` | Même chose pour tous les volets | [Pause et commande manuelle](Pause-et-commande-manuelle) |
+| `cover_automatic.rearm` | Réarme les volets bloqués par une règle de sécurité (tous, ou ceux de `entity_id`) | [Règle de sécurité](Regle-de-securite#réarmement-manuel) |
 | `cover_automatic.set_scenario` | Choisit le scénario actif | [Scénarios](Scenarios) |
 | `cover_automatic.export_config` / `import_config` | Sauvegarde et restauration en YAML | [Sauvegarde](Sauvegarde) |
 

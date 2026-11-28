@@ -39,6 +39,8 @@ Le bouton **Voir le journal de ce volet**, en bas de la fiche d'un volet, ouvre 
 | **Statut** | `Verrouillé → Déverrouillé` | Fenêtre refermée, le volet retourne à sa règle |
 | **Statut** | `Auto → Aération` | Fenêtre basculée |
 | **Statut** | `Règle de sécurité … prend la main` / `terminée` | Début et fin de l'action d'une [règle de sécurité](Regle-de-securite) |
+| **Règle** | `Bloqué par … jusqu'au réarmement` | Une règle de sécurité à réarmement manuel a pris le volet |
+| **Statut** | `Réarmé (…)` / `Réarmement refusé : … encore active` | Réarmement accepté, ou refusé tant que la règle est remplie |
 | **Statut** | `Verrouillé conservé : capteur … indisponible` | Le capteur de fenêtre ne répond plus, le statut est gardé par précaution |
 | **Statut** | `Mouvement vers … % retenu : état de la fenêtre inconnu` | Un ordre de fermeture a été bloqué faute de connaître l'état de la fenêtre |
 | **Statut** | `Capteur de fenêtre … introuvable : ignoré` | Le capteur configuré n'existe plus dans Home Assistant |
