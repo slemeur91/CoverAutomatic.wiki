@@ -75,10 +75,27 @@ vous pouvez les régler à la main sans les mettre en pause ; dès que la terras
 |---------|------|
 | Opérateur des conditions | **ET** : toutes doivent être remplies. **OU** : une seule suffit |
 | NON | Inverse la condition |
+| Depuis au moins (min) | La condition ne compte qu'après être restée remplie sans interruption pendant cette durée (voir ci-dessous) |
 | remplie / non remplie | État de la condition à l'instant, avec la valeur lue. « dépend du contexte » : la réponse change d'un volet à l'autre (soleil sur la façade, température de la pièce, occupation) |
 | Flèches ▲▼ | Changent l'ordre d'affichage ; l'ordre n'a pas d'effet sur le résultat |
 | Ajouter une condition | Menu des conditions, classées par thème |
 | Ajouter un groupe | Crée un second bloc de conditions avec son propre opérateur |
+
+### Durée de stabilité
+
+Le champ **Depuis au moins (min)** évite qu'une règle réagisse à un changement bref : un nuage, une porte ouverte un
+instant, une température qui oscille autour du seuil.
+
+- La condition ne compte qu'une fois remplie **sans interruption** pendant la durée indiquée. Elle cesse de compter
+  dès qu'elle n'est plus remplie. C'est le même fonctionnement que l'option `for:` des
+  [conditions Home Assistant](#entités).
+- Avec **NON**, la durée porte sur le résultat inversé : « NON Pièce occupée » avec 10 min veut dire « pièce libre
+  depuis 10 min ».
+- **0** (par défaut) : la condition compte tout de suite.
+- Les conditions d'horaire, de jour de la semaine et de jour ouvré n'ont pas ce champ.
+- La durée repart de zéro après un redémarrage, une modification de la condition, ou quand la règle n'a pas été
+  évaluée pendant quelques minutes (hors du scénario actif, désactivée). Elle est vérifiée à chaque cycle
+  de calcul (toutes les minutes) et à chaque changement d'un capteur.
 
 ### Groupes
 
