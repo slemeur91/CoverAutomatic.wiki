@@ -71,7 +71,7 @@ show_header: false
 | `sensor` Position cible | Position demandée par la règle active, en % |
 | `sensor` Position (échelle des règles) | Position actuelle avec 0 = fermé, y compris pour un volet inversé |
 | `sensor` Mode confort | Trop froide, Tempérée ou Trop chaude, selon la température de la pièce et les consignes du profil actif ; inconnu pour un scénario sans profil |
-| `sensor` Fin de pause | Heure de fin de la pause en cours |
+| `sensor` Fin de pause | Heure de fin de la pause en cours. Avec « Au premier des deux », c'est l'heure limite ; vide pour une pause sans limite de durée |
 
 Le capteur **Statut** porte en attributs la règle (`rule_name`, `rule_id`), la position cible (`target_position`) et
 d'autres informations utiles à la carte. La règle est vide quand le volet est en pause, en manuel, verrouillé ou en

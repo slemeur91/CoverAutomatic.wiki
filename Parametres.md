@@ -190,7 +190,8 @@ Quatre blocs de valeurs par défaut.
 
 | Réglage | Effet | Par défaut |
 |---------|-------|-----------|
-| Durée de pause par défaut (min) | Durée pendant laquelle un volet bougé à la main n'est plus commandé. Modifiable par volet | 10 (1 à 480) |
+| Fin de la pause | Après une durée, au prochain changement de règle, ou au premier des deux. Voir [Choisir la fin de la pause](Pause-et-commande-manuelle#choisir-la-fin-de-la-pause). Modifiable par volet | Après une durée |
+| Durée de pause par défaut (min) | Durée pendant laquelle un volet bougé à la main n'est plus commandé. Modifiable par volet | 10 (1 à 1440) |
 | Reprendre quand la position correspond à la règle | Termine la pause dès que le volet est revenu à la position de sa règle. Modifiable par volet | Cochée |
 
 Détail dans [Pause et commande manuelle](Pause-et-commande-manuelle).

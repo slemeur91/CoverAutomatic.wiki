@@ -58,7 +58,7 @@ sécurité n'attendent pas.
 
 ### Pendant la pause
 
-- Le statut passe à **En pause**, pour la durée de pause du volet ou celle des Paramètres.
+- Le statut passe à **En pause**. La fin dépend du réglage **Fin de la pause** du volet ou des Paramètres.
 - Les règles ordinaires ne le commandent plus. Les [règles de sécurité](Regle-de-securite), le
   [verrouillage fenêtre](Fenetres) et la [protection vent](Protection-vent) gardent la main.
 - Vous pouvez continuer à bouger le volet à la main : la fin de la pause ne change pas.
@@ -67,7 +67,8 @@ sécurité n'attendent pas.
 
 | Fin | Détail |
 |-----|--------|
-| Durée écoulée | Le volet repasse en Auto et rejoint la position de sa règle |
+| Durée écoulée | Avec « Après une durée » ou « Au premier des deux » : le volet repasse en Auto et rejoint la position de sa règle |
+| Changement de règle | Avec « Au prochain changement de règle » ou « Au premier des deux » : le volet repasse en Auto (ou en Aération) dès que le changement est constaté |
 | Position conforme à la règle | Option « Reprendre quand la position correspond à la règle » : la pause s'arrête dès que le volet est à la position demandée par sa règle |
 | Reprise manuelle | Bouton de reprise du panneau ou de la carte, « Tout reprendre », services `resume` et `resume_all` |
 | Fenêtre ouverte | Le verrouillage annule la pause |
@@ -75,6 +76,31 @@ sécurité n'attendent pas.
 La reprise sur position conforme couvre deux cas : vous avez remis le volet en place vous-même, ou la règle a changé
 et demande maintenant la position où vous l'avez laissé. Elle n'est vérifiée qu'une fois le volet immobile depuis
 30 s, au moins 1 minute après le début de la pause, et ne s'applique pas aux pauses demandées par un service.
+
+### Choisir la fin de la pause
+
+Une durée fixe convient mal à des règles du matin et du soir : trop courte, elle annule votre choix ; trop longue,
+elle fait manquer la règle suivante. Le réglage **Fin de la pause** propose trois choix :
+
+| Choix | La pause finit |
+|-------|----------------|
+| Après une durée | Au bout de la durée de pause |
+| Au prochain changement de règle | Quand la règle gagnante n'est plus celle du début de la pause, sans limite de durée. Le champ de durée est masqué |
+| Au premier des deux | Au changement de règle, ou au plus tard à la fin de la durée : choisissez plusieurs heures |
+
+- CoverAutomatic compare les **règles**, pas leurs positions. « Plus aucune règle gagnante » compte comme un
+  changement. Les [règles de sécurité](Regle-de-securite) ne comptent pas.
+- **Tout** changement compte, pas seulement les horaires : un nuage, une pièce qui se vide, un capteur brièvement
+  indisponible, un changement de scénario ou une règle modifiée, s'ils changent la règle gagnante.
+- Si le volet bouge au moment du changement, la pause finit une fois qu'il est immobile depuis 30 s, au calcul suivant.
+- Si la règle gagnante ne change jamais, une pause sans limite dure jusqu'à une autre cause de reprise, par exemple
+  le bouton.
+- Une pause garde le mode et l'heure limite de son début : un changement de réglage s'applique à la suivante.
+  Rappeler le service `pause` pendant une pause la fait repartir avec la règle et les réglages du moment.
+- La pause survit à un redémarrage. Les durées « Depuis au moins » et `for:` repartent alors de zéro : les règles ne
+  sont comparées qu'après la période de démarrage et la plus longue de ces durées parmi les règles du volet (un
+  `for:` écrit avec un modèle n'est pas pris en compte). La durée maximum continue de s'écouler.
+- Le temps restant n'est affiché que s'il y a une durée. Avec « Au premier des deux », c'est le temps **maximum**.
 
 ### Pause, Manuel, interrupteur général : trois choses différentes
 
@@ -92,8 +118,9 @@ et demande maintenant la position où vous l'avez laissé. Elle n'est vérifiée
 
 | Réglage | Effet | Par défaut |
 |---------|-------|-----------|
-| Durée de pause par défaut (min) | Durée de la pause après une commande manuelle | 10 (1 à 480) |
-| Reprendre quand la position correspond à la règle | Termine la pause dès que le volet est revenu à la position de sa règle. La durée de pause reste le maximum | Cochée |
+| Fin de la pause | Après une durée, au prochain changement de règle, ou au premier des deux. Voir [Choisir la fin de la pause](#choisir-la-fin-de-la-pause). Modifiable par volet | Après une durée |
+| Durée de pause par défaut (min) | Durée de la pause après une commande manuelle | 10 (1 à 1440) |
+| Reprendre quand la position correspond à la règle | Termine la pause dès que le volet est revenu à la position de sa règle. La durée de pause, s'il y en a une, reste le maximum | Cochée |
 
 ### Paramètres › Automatisation › Mouvements
 
@@ -115,6 +142,7 @@ un volet ne bouge pas tout de suite.
 
 | Réglage | Effet | Vide |
 |---------|-------|------|
+| Fin de la pause | Global, ou un choix propre à ce volet | |
 | Durée de pause (min) | Durée de pause propre à ce volet | Valeur des Paramètres |
 | Reprendre quand la position correspond à la règle | Global, Activé ou Désactivé | |
 | Variation de position min. (%) | Écart minimal propre à ce volet | Valeur des Paramètres |
@@ -129,7 +157,7 @@ et la valeur réellement **utilisée**, avec l'attente qui en découle avant de 
 
 | Service | Effet |
 |---------|-------|
-| `cover_automatic.pause` | Met un volet en pause pour sa durée de pause. Ignoré si le volet est Verrouillé, en Protection vent ou en Manuel |
+| `cover_automatic.pause` | Met un volet en pause, selon son réglage **Fin de la pause**. Ignoré si le volet est Verrouillé, en Protection vent ou en Manuel |
 | `cover_automatic.resume` | Termine la pause d'un volet |
 | `cover_automatic.pause_all` | Met tous les volets en pause |
 | `cover_automatic.resume_all` | Termine toutes les pauses |
@@ -142,7 +170,7 @@ data:
 
 ## Exemple
 
-Volet du salon, durée de pause 90 min, règle active « Ouvrir le jour » à 100 %.
+Volet du salon, fin de la pause « Après une durée », durée de pause 90 min, règle active « Ouvrir le jour » à 100 %.
 
 | Heure | Événement | Statut |
 |-------|-----------|--------|
