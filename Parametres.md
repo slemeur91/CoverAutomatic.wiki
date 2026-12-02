@@ -76,6 +76,9 @@ façades Sud créées ensuite seront proposées autour de 215° au lieu de 180°
 
 Trois blocs : la température intérieure et ses consignes, la température extérieure, les autres capteurs.
 
+Chaque capteur se choisit dans un champ de recherche : tapez un nom ou collez un identifiant d'entité. Voir
+[Champs d'entité](Volets-et-facades#la-fiche-dun-volet).
+
 ### Consignes de température intérieure
 
 Le capteur global est commun. Les consignes se règlent dans deux colonnes : **profil A** à gauche, **profil B** à

@@ -23,7 +23,7 @@ un côté de la maison d'un coup.
 | Colonne | Contenu |
 |---------|---------|
 | Façade | Façade du volet ; un soleil indique qu'elle est ensoleillée en ce moment |
-| Statut | Auto, En pause, Manuel, Verrouillé, Aération ou Protection vent ; **Sécurité** avec un bouton **Réarmer** pour un volet bloqué par une [règle à réarmement manuel](Regle-de-securite#réarmement-manuel) |
+| Statut | Interrupteur d'automatisation du volet (voir ci-dessous), puis Auto, En pause, Manuel, Verrouillé, Aération ou Protection vent ; **Sécurité** avec un bouton **Réarmer** pour un volet bloqué par une [règle à réarmement manuel](Regle-de-securite#réarmement-manuel) |
 | Temp. | Température de la pièce, colorée selon les consignes |
 | Position | Position actuelle dans l'échelle des règles, et la cible si elle diffère |
 | Commandes | Boutons ↑ ■ ↓ : ouvrir, arrêter, fermer le volet. Mêmes règles que sur la [carte](Carte-et-entites#boutons-de-commande) ; ils mettent le volet en pause |
@@ -35,6 +35,11 @@ qu'il suivrait s'il repassait en Auto, avec la position qu'elle demanderait dans
 Elle ne s'applique pas : aucun ordre n'est envoyé. Le survol donne le détail, par exemple « Ne s'applique pas
 (statut : Manuel). En Auto : Fermer la Nuit → 0 % ». Un nom trop long est raccourci pour rester sur une ligne.
 
+**Interrupteur d'automatisation.** C'est le même réglage que « Automatisation activée » dans la fiche du volet.
+Éteint, le volet passe en **Manuel** ; rallumé, il repasse en Auto et sa règle s'applique tout de suite. Le clic
+n'ouvre pas la fiche, et l'interrupteur s'utilise aussi au clavier (Espace). Un volet verrouillé, en aération, en
+pause ou en protection vent garde son interrupteur allumé : il reste automatisé.
+
 **Tout réarmer (n)**, à droite de « Ajouter des volets », n'apparaît que si des volets attendent un réarmement.
 
 **Ajouter des volets** ouvre la liste des entités `cover` de Home Assistant. Un clic sur une ligne ouvre la fiche du
@@ -44,6 +49,13 @@ volet. Un volet en pause affiche un bouton **Reprendre**.
 
 La fiche s'ouvre à droite, en sections repliables. Un champ laissé vide reprend la valeur par défaut des
 [Paramètres](Parametres) ; la valeur reprise est rappelée sous le champ.
+
+**Champs d'entité** (capteurs de fenêtre, d'aération, de température et d'occupation, et ceux des Paramètres) :
+tapez une partie du nom ou de l'identifiant pour filtrer les suggestions, ou collez directement un identifiant comme
+`binary_sensor.fenetre_salon`. Le nom exact d'une entité est aussi accepté. Sous le champ s'affichent le nom de
+l'entité et sa valeur actuelle. Une entité inconnue, ou d'un autre type que celui attendu, est refusée avec la
+raison : dans la fiche, la valeur enregistrée est conservée ; dans les Paramètres, l'enregistrement attend la
+correction. Un champ vidé retire le capteur.
 
 ![Fiche d'un volet, sections repliées avec leur résumé](images/volet-fiche.png)
 
