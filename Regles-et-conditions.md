@@ -171,6 +171,19 @@ automatisation. Les règles réagissent aussitôt aux changements des entités q
 Chaque condition bascule entre **Formulaire** et **YAML**. Elle est vérifiée pendant la saisie : « Condition valide »
 apparaît en vert, et une condition invalide est conservée mais n'est jamais remplie.
 
+Une condition d'état qui teste une valeur que l'entité ne peut pas prendre est signalée par un ⚠ : sur la règle dans la
+liste, sous la condition dans l'éditeur, et dans les **Réparations** de Home Assistant tant que la règle est active.
+C'est le cas d'une option d'`input_select` renommée, ou d'une intégration qui a traduit ses états. Seules les entités
+qui publient leurs états possibles (capteurs à liste de valeurs, `input_select`, `select`) sont vérifiées, et
+`unavailable` / `unknown` sont toujours acceptés. Rien n'est bloqué : la règle s'enregistre et fonctionne comme
+configurée. Le réglage [Signaler les états absents des valeurs possibles](Parametres#journal-et-mises-à-jour) désactive
+cet avertissement.
+
+> **Météo-France :** depuis Home Assistant 2026.12, l'état du capteur d'alerte vaut `green`, `yellow`, `orange` ou
+> `red` (au lieu de `Vert`, `Jaune`, `Orange`, `Rouge`). CoverAutomatic convertit une fois les conditions qui testaient
+> l'ancien état et l'inscrit dans le [Journal](Journal). Les attributs par risque (« Vent violent », « Orages »…)
+> restent en français et ne sont pas modifiés.
+
 ```yaml
 condition: state
 entity_id: person.moi

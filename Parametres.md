@@ -231,6 +231,7 @@ Détail dans [Fenêtres : verrouillage et aération](Fenetres).
 |---------|-------|-----------|
 | Écrire dans le journal de bord | Inscrit mouvements, verrouillages, pauses, reprises, protection vent et changements de scénario dans le journal de bord de Home Assistant, en plus du [Journal](Journal) du panneau | Cochée |
 | Vérifier les mises à jour | À l'ouverture du panneau, interroge une fois l'API publique de GitHub pour afficher un avis de nouvelle version. Décochée : aucune requête sortante | Cochée |
+| Signaler les états absents des valeurs possibles | Affiche un ⚠ sur une condition qui teste un état que son entité ne peut pas prendre et ajoute un avertissement dans les Réparations de Home Assistant (voir [Règles et conditions](Regles-et-conditions#entités)). Décochée : aucun avertissement, les règles fonctionnent pareil | Cochée |
 
 ---
 
