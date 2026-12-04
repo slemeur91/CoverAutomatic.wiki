@@ -4,7 +4,7 @@ CoverAutomatic pilote vos volets, stores et fenêtres de toit dans Home Assistan
 écrivez dans un panneau dédié : soleil sur la façade, température, heure, météo, présence, ou n'importe quelle entité.
 Des protections passent avant les règles : fenêtre ouverte, aération, vent, commande manuelle.
 
-Cette documentation décrit la version **2.6.0**.
+Cette documentation décrit la version **2.7.0**.
 
 > **Installation** : elle n'est pas reprise ici. Suivez le
 > [README du dépôt](https://github.com/slemeur91/CoverAutomatic#installation), puis revenez à cette page.
@@ -40,7 +40,8 @@ Cette documentation décrit la version **2.6.0**.
 
 ## Comment le moteur décide
 
-À chaque cycle (toutes les 60 secondes, et tout de suite quand une entité surveillée change), CoverAutomatic regarde
+À chaque cycle (toutes les 60 secondes, tout de suite quand une entité surveillée change, et à l'heure exacte où une
+condition horaire, le changement de jour ou une durée de stabilité peut changer), CoverAutomatic regarde
 chaque volet dans cet ordre. Le premier cas qui s'applique l'emporte.
 
 | Ordre | Statut du volet | Ce qui se passe |
