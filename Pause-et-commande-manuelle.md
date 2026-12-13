@@ -56,6 +56,31 @@ moins que sa durée d'attente sans revenir là où CoverAutomatic l'a laissé, i
 montrent soit une commande manuelle (le volet passe en pause), soit l'arrivée d'un mouvement lent. Les règles de
 sécurité n'attendent pas.
 
+### Volet qui n'indique pas sa position réelle
+
+Certains volets ne renvoient pas leur position : Home Assistant affiche la dernière position qu'il a demandée. Après une
+manœuvre à la télécommande, cette position est fausse, et un volet qui semble déjà en place ne recevrait aucune
+commande. Pour ces volets, activez **Toujours envoyer la commande (position réelle inconnue)** dans la section
+Automatisation de la fiche. La position est alors envoyée une fois, même si le volet semble en place :
+
+- à chaque changement de règle gagnante ou de position demandée ;
+- à la fin d'une pause, d'un verrouillage fenêtre, d'une aération ou de la protection vent.
+
+Entre deux changements, rien n'est renvoyé : une manœuvre à la télécommande est donc respectée jusqu'au suivant. Un
+redémarrage de Home Assistant ou l'activation de l'option ne fait pas bouger les volets.
+
+Pour renvoyer la position à un autre moment, utilisez le bouton **Renvoyer la position maintenant** de la fiche ou le
+service `cover_automatic.resend`, par exemple dans une automatisation à 23 h. Sans `entity_id`, il concerne tous les
+volets avec l'option. Un volet en pause, en manuel, verrouillé, en
+protection vent ou indisponible n'est pas commandé, et la demande n'est pas gardée pour plus tard.
+
+Limites :
+
+- une manœuvre à la télécommande reste invisible : elle ne met pas le volet en pause ;
+- à l'ouverture d'une fenêtre, un volet que Home Assistant croit déjà assez ouvert n'est pas remonté ;
+- les positions intermédiaires peuvent être fausses si l'intégration les calcule avec le temps de course. Les positions
+  0 % et 100 % sont les plus fiables.
+
 ### Pendant la pause
 
 - Le statut passe à **En pause**. La fin dépend du réglage **Fin de la pause** du volet ou des Paramètres.

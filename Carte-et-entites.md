@@ -111,6 +111,7 @@ la façade. Elles sont vides les jours où le soleil n'atteint pas la façade.
 | `cover_automatic.pause` / `resume` | Met en pause ou reprend un volet | [Pause et commande manuelle](Pause-et-commande-manuelle) |
 | `cover_automatic.pause_all` / `resume_all` | Même chose pour tous les volets | [Pause et commande manuelle](Pause-et-commande-manuelle) |
 | `cover_automatic.rearm` | Réarme les volets bloqués par une règle de sécurité (tous, ou ceux de `entity_id`) | [Règle de sécurité](Regle-de-securite#réarmement-manuel) |
+| `cover_automatic.resend` | Renvoie la position de la règle, même si le volet semble en place (volets de `entity_id`, ou tous ceux avec l'option « Toujours envoyer la commande ») | [Pause et commande manuelle](Pause-et-commande-manuelle) |
 | `cover_automatic.set_scenario` | Choisit le scénario actif | [Scénarios](Scenarios) |
 | `cover_automatic.export_config` / `import_config` | Sauvegarde et restauration en YAML | [Sauvegarde](Sauvegarde) |
 
