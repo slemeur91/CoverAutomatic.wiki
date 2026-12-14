@@ -47,6 +47,7 @@ un éditeur visuel.
   volet inversé, ↑ ouvre l'appareil, même si la position affichée par CoverAutomatic va vers 0 %.
 - ↑ est grisé quand le volet est déjà ouvert ou en train de s'ouvrir, ↓ quand il est déjà fermé ou en train de se
   fermer. Tous sont grisés si le volet est indisponible. Seules les commandes que le volet sait exécuter sont affichées.
+- Pour un volet avec l'option **Toujours envoyer la commande**, le bouton déjà demandé est grisé mais reste cliquable.
 - Comme toute commande manuelle, ils mettent le volet en pause. Voir
   [Pause et commande manuelle](Pause-et-commande-manuelle).
 

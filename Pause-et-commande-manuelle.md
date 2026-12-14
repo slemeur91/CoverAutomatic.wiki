@@ -69,8 +69,13 @@ Automatisation de la fiche. La position est alors envoyée une fois, même si le
 Entre deux changements, rien n'est renvoyé : une manœuvre à la télécommande est donc respectée jusqu'au suivant. Un
 redémarrage de Home Assistant ou l'activation de l'option ne fait pas bouger les volets.
 
-Pour renvoyer la position à un autre moment, utilisez le bouton **Renvoyer la position maintenant** de la fiche ou le
-service `cover_automatic.resend`, par exemple dans une automatisation à 23 h. Sans `entity_id`, il concerne tous les
+Pour ces volets, 0 % et 100 % sont envoyés avec les commandes fermer et ouvrir : certaines intégrations ignorent une
+position qu'elles croient déjà atteinte. Dans la liste et sur la carte, le bouton Ouvrir ou Fermer déjà demandé reste
+grisé, mais il est cliquable et envoie la commande. Dans ce cas la position affichée ne change pas : le volet ne passe
+pas en pause et suit la règle suivante.
+
+Pour renvoyer la position à un autre moment, utilisez le bouton **Renvoyer la position maintenant** de la fiche, le
+bouton **Renvoyer les positions** à droite au-dessus de la liste (tous les volets avec l'option) ou le service `cover_automatic.resend`, par exemple dans une automatisation à 23 h. Sans `entity_id`, il concerne tous les
 volets avec l'option. Un volet en pause, en manuel, verrouillé, en
 protection vent ou indisponible n'est pas commandé, et la demande n'est pas gardée pour plus tard.
 
@@ -78,7 +83,8 @@ Limites :
 
 - une manœuvre à la télécommande reste invisible : elle ne met pas le volet en pause ;
 - à l'ouverture d'une fenêtre, un volet que Home Assistant croit déjà assez ouvert n'est pas remonté ;
-- les positions intermédiaires peuvent être fausses si l'intégration les calcule avec le temps de course. Les positions
+- une position intermédiaire peut être ignorée si l'intégration la croit déjà atteinte, ou être fausse si elle la calcule
+  avec le temps de course. Les positions
   0 % et 100 % sont les plus fiables.
 
 ### Pendant la pause
