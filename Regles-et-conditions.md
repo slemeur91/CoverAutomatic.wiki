@@ -46,6 +46,10 @@ Trois points à retenir :
 Un clic sur une règle ouvre son éditeur sous la ligne. Chaque intitulé est à gauche de son champ ; l'icône ⓘ à côté
 d'un intitulé affiche son aide sur toute la largeur, sous la ligne.
 
+En bas de l'éditeur, **Enregistrer** applique les modifications et **Annuler** les abandonne, après confirmation : la
+règle revient à sa dernière version enregistrée et l'éditeur reste ouvert. Les deux boutons sont grisés tant que rien
+n'a changé. Changer d'onglet ou ouvrir une autre règle demande aussi confirmation s'il reste des modifications.
+
 ## Réglages d'une règle
 
 ![Nom, position, façades et volets d'une règle](images/regle-cibles.png)
