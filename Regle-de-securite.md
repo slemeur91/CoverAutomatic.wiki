@@ -74,7 +74,7 @@ Où réarmer :
 
 | Où | Comment |
 |----|---------|
-| Onglet Volets | Bouton **Réarmer** à côté du badge Sécurité ; **Tout réarmer (n)** à droite de « Ajouter des volets » |
+| Onglet Volets | Bouton **Réarmer** à côté du badge Sécurité ; **Tout réarmer (n)** au-dessus de la liste des volets |
 | Carte du tableau de bord | Pastille « n à réarmer », bouton **Tout réarmer** et bouton **Réarmer** par volet |
 | Home Assistant | Service `cover_automatic.rearm` (tous les volets, ou ceux choisis) ou bouton **Tout réarmer** |
 
