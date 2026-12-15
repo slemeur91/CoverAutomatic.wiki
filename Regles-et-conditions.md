@@ -59,7 +59,7 @@ d'un intitulé affiche son aide sur toute la largeur, sous la ligne.
 | Action › Inclinaison | Angle des lames, de 0 à 100. Affiché seulement si un volet de la règle sait incliner ses lames (ou si une valeur est déjà saisie). Vide : les lames ne sont pas commandées |
 | Action › Ne rien faire | Cochée : quand la règle gagne, le volet n'est pas commandé et les règles de priorité inférieure, ombrage compris, sont ignorées. Un mouvement manuel ne met pas le volet en pause (il n'y a pas de position à protéger) : la règle suivante reprend la main dès que celle-ci n'est plus remplie. Les champs position et inclinaison sont vidés et grisés ; décochée, les valeurs d'avant reviennent. Une règle « Ne rien faire » ne peut pas être une règle de sécurité |
 | Façades | La règle vise tous les volets de ces façades |
-| Volets | La règle vise ces volets en particulier. Façades et volets s'additionnent. Tout vide : tous les volets |
+| Volets | La règle vise ces volets en particulier. Façades et volets s'additionnent : les volets d'une façade choisie apparaissent grisés, déjà inclus. Pour ne viser qu'un volet, ne choisissez pas sa façade. Tout vide : tous les volets, à condition que la règle ait une condition |
 
 ### Ne rien faire : exemple
 
