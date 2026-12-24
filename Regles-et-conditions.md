@@ -34,7 +34,7 @@ Trois points à retenir :
 | Élément | Rôle |
 |---------|------|
 | Filtres scénario, façade, volet | Réduisent la liste. L'ordre ne peut être modifié qu'une fois les filtres effacés |
-| Poignée et flèches ▲▼ | Changent la priorité. Le numéro `#1` est la règle la plus forte |
+| Poignée et flèches ▲▼ | Changent la priorité. La règle la plus forte est en haut de la liste |
 | Pastille à gauche du nom | Verte quand la règle commande au moins un volet en ce moment |
 | Pastilles grises après le nom | Scénarios de la règle (« Tous les scénarios » si elle les a tous). Un scénario barré : la règle y est désactivée depuis l'onglet Scénarios. En orange : aucun scénario |
 | Badge **Sécurité** | Voir [Règle de sécurité](Regle-de-securite) |
@@ -56,14 +56,14 @@ n'a changé. Changer d'onglet ou ouvrir une autre règle demande aussi confirmat
 
 | Réglage | Effet |
 |---------|-------|
+| Nom | Nom affiché dans la liste, le journal et les entités |
 | Scénarios | Scénarios dans lesquels la règle existe. Tous sont cochés par défaut. Voir [Scénarios](Scenarios) |
 | Règle de sécurité | Voir [Règle de sécurité](Regle-de-securite) |
-| Nom | Nom affiché dans la liste, le journal et les entités |
+| Façades | La règle vise tous les volets de ces façades |
+| Volets | La règle vise ces volets en particulier. Façades et volets s'additionnent : les volets d'une façade choisie apparaissent grisés, déjà inclus. Pour ne viser qu'un volet, ne choisissez pas sa façade. Tout vide : tous les volets, à condition que la règle ait une condition |
 | Action › Position cible | De 0 (fermé) à 100 (entièrement ouvert) |
 | Action › Inclinaison | Angle des lames, de 0 à 100. Affiché seulement si un volet de la règle sait incliner ses lames (ou si une valeur est déjà saisie). Vide : les lames ne sont pas commandées |
 | Action › Ne rien faire | Cochée : quand la règle gagne, le volet n'est pas commandé et les règles de priorité inférieure, ombrage compris, sont ignorées. Un mouvement manuel ne met pas le volet en pause (il n'y a pas de position à protéger) : la règle suivante reprend la main dès que celle-ci n'est plus remplie. Les champs position et inclinaison sont vidés et grisés ; décochée, les valeurs d'avant reviennent. Une règle « Ne rien faire » ne peut pas être une règle de sécurité |
-| Façades | La règle vise tous les volets de ces façades |
-| Volets | La règle vise ces volets en particulier. Façades et volets s'additionnent : les volets d'une façade choisie apparaissent grisés, déjà inclus. Pour ne viser qu'un volet, ne choisissez pas sa façade. Tout vide : tous les volets, à condition que la règle ait une condition |
 
 ### Ne rien faire : exemple
 
@@ -85,6 +85,21 @@ vous pouvez les régler à la main sans les mettre en pause ; dès que la terras
 | Ajouter une condition | Menu des conditions, classées par thème |
 | Ajouter un groupe | Crée un second bloc de conditions avec son propre opérateur |
 
+### Barres de temps
+
+Quand une règle a une condition d'heure ou de soleil (plage horaire, aube, lever, coucher, crépuscule, soleil sur la
+façade), l'éditeur affiche la journée en barres :
+
+| Barre | Sens |
+|-------|------|
+| Bleue | La condition est remplie à ces heures (pâle : pour une partie des volets seulement) |
+| Verte | La règle s'applique (pâle : cela dépend aussi des volets, de la température de la pièce ou des autres conditions) |
+| Trait rouge | Maintenant |
+
+Les barres suivent vos modifications avant l'enregistrement. Les heures du soleil sont celles du jour. Pour une façade
+éclairée en deux fois dans la journée, seule la première période est dessinée. Les barres ne disent pas quelle règle
+gagne : entre deux règles remplies en même temps, c'est la priorité qui décide.
+
 ### Durée de stabilité
 
 Le champ **Depuis au moins (min)** évite qu'une règle réagisse à un changement bref : un nuage, une porte ouverte un
@@ -99,7 +114,7 @@ instant, une température qui oscille autour du seuil.
 - Les conditions d'horaire, de jour de la semaine et de jour ouvré n'ont pas ce champ.
 - La durée repart de zéro après un redémarrage, une modification de la condition, ou quand la règle n'a pas été
   évaluée pendant quelques minutes (hors du scénario actif, désactivée). Elle est vérifiée à chaque cycle
-  de calcul (toutes les minutes) et à chaque changement d'un capteur.
+  de calcul (toutes les 10 secondes) et à chaque changement d'un capteur.
 
 ### Groupes
 
@@ -201,12 +216,12 @@ Occulter la façade sud quand il fait chaud dehors, sans gêner l'ouverture du m
 
 | Ordre | Règle | Cible | Conditions | Position |
 |-------|-------|-------|------------|----------|
-| #1 | Protection chaleur Sud | Façade Sud | Soleil sur la façade **ET** Température extérieure supérieure à 28 | 30 |
-| #2 | Ouvrir le jour | Tous les volets | Après le lever du soleil **ET** Avant le coucher du soleil | 100 |
-| #3 | Fermer tout | Tous les volets cochés | Aucune | 0 |
+| 1 | Protection chaleur Sud | Façade Sud | Soleil sur la façade **ET** Température extérieure supérieure à 28 | 30 |
+| 2 | Ouvrir le jour | Tous les volets | Après le lever du soleil **ET** Avant le coucher du soleil | 100 |
+| 3 | Fermer tout | Tous les volets cochés | Aucune | 0 |
 
-À 15 h en juillet, les volets sud remplissent les règles #1, #2 et #3 : #1 gagne, ils descendent à 30 %. Les volets
-nord ne remplissent que #2 et #3 : ils restent ouverts. Le soir, #2 n'est plus remplie, #3 ferme tout.
+À 15 h en juillet, les volets sud remplissent les règles n° 1, n° 2 et n° 3 : n° 1 gagne, ils descendent à 30 %. Les volets
+nord ne remplissent que n° 2 et n° 3 : ils restent ouverts. Le soir, n° 2 n'est plus remplie, n° 3 ferme tout.
 
 ## Voir aussi
 

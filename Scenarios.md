@@ -29,7 +29,8 @@ renommer, les supprimer ou en créer d'autres.
 | Activer | Rend ce scénario actif tout de suite |
 | Modifier | Change le nom et l'icône |
 | Supprimer | Supprime le scénario ; les règles ne sont pas supprimées |
-| Liste des règles | Règles qui appartiennent au scénario, dans l'ordre de priorité, avec leur numéro |
+| Liste des règles | Règles qui appartiennent au scénario, dans l'ordre de priorité |
+| Barres de temps | Heures du jour où s'applique chaque règle qui a une condition d'heure ou de soleil. Barre pâle : cela dépend aussi des volets ou des autres conditions. Barre hachurée : règle désactivée. Trait rouge : maintenant |
 | Interrupteur d'une règle | Coupe la règle dans ce scénario uniquement |
 | « désactivée dans Règles » | La règle est coupée dans l'onglet Règles : elle ne s'applique nulle part, quel que soit l'interrupteur |
 

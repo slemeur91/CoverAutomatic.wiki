@@ -40,7 +40,7 @@ Elle ne s'applique pas : aucun ordre n'est envoyé. Le survol donne le détail, 
 n'ouvre pas la fiche, et l'interrupteur s'utilise aussi au clavier (Espace). Un volet verrouillé, en aération, en
 pause ou en protection vent garde son interrupteur allumé : il reste automatisé.
 
-**Tout réarmer (n)**, au-dessus de la liste des volets, n'apparaît que si des volets attendent un réarmement.
+**Tout réarmer (n)**, à droite au-dessus de la liste des volets (avant « Renvoyer les positions »), n'apparaît que si des volets attendent un réarmement.
 
 **Ajouter des volets** ouvre la liste des entités `cover` de Home Assistant. Un clic sur une ligne ouvre la fiche du
 volet. Un volet en pause affiche un bouton **Reprendre**.
